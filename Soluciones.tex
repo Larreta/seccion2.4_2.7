@@ -1,0 +1,1992 @@
+\documentclass[11pt]{article}
+\usepackage{fontspec,amsmath,amssymb,graphicx,geometry}
+\setmainfont{DejaVu Sans}
+\geometry{margin=2cm}
+\begin{document}
+\title{Álgebra paso a paso: secciones 2.4--2.7}\maketitle\tableofcontents
+\clearpage\section{Sección 2.4}
+\subsection*{Corriente y voltaje}
+La corriente se mide en A, el voltaje en V y la resistencia en Ω. En una resistencia, V=RI.\par
+\subsection*{Kirchhoff en nodos}
+La suma de corrientes que entran es igual a la suma de las que salen; expresar todas las incógnitas con sentidos definidos evita ambigüedad.\par
+\subsection*{Kirchhoff en mallas}
+La suma algebraica de cambios de potencial en una vuelta cerrada es cero. Cruzar una fuente de − a + suma su voltaje; de + a − lo resta.\par
+\subsection*{Solución y comprobación}
+Traduzca nodos y mallas a un sistema lineal. Resuélvalo y sustituya en todas las ecuaciones. Un signo negativo invierte el sentido de referencia elegido.\par
+\clearpage\subsection{1 · Corrientes del circuito}
+\textbf{Enunciado.} Determine las corrientes desconocidas del circuito 1. Use las polaridades y datos que aparecen en la figura.\par
+\includegraphics[width=.65\linewidth]{enunciados/circuito_1.png}
+\subsubsection*{1. Leer polaridades y fijar sentidos}
+Las flechas que se indican aquí son la convención elegida para las incógnitas. Un valor negativo significa que la corriente real circula en el sentido contrario. I1: e→a; I2: a→b; I3: a→c; I4: d→c; I5: c→e\par
+\subsubsection*{2. Aplicar Kirchhoff y Ohm}
+En un nodo, suma de corrientes entrantes = salientes. En una rama resistiva, V=RI. Para una fuente, la polaridad +/− fija el salto de potencial.\par
+\subsubsection*{3. Construir cada ecuación}
+I1−I2−I3=0 (nodo a); I2+I3+I4−I5=0 (nodo c); 3I2+I5=40 (Vb=40 V, Ve=0 V); 2I3+I5=30 (Va=30 V); 4I4+I5=20 (Vd=20 V)\par
+\subsubsection*{4. Resolver el sistema}
+Se escribe la matriz aumentada. Cada operación modifica toda la fila, incluido el término independiente.\par
+\[\begin{bmatrix}1 & -1 & -1 & 0 & 0 & 0 \\ 0 & 1 & 1 & 1 & -1 & 0 \\ 0 & 3 & 0 & 0 & 1 & 40 \\ 0 & 0 & 2 & 0 & 1 & 30 \\ 0 & 0 & 0 & 4 & 1 & 20\end{bmatrix}\]
+\subsubsection*{5. F1 ← F1 − (-1)F2}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & 0 & 0 & 1 & -1 & 0 \\ 0 & 1 & 1 & 1 & -1 & 0 \\ 0 & 3 & 0 & 0 & 1 & 40 \\ 0 & 0 & 2 & 0 & 1 & 30 \\ 0 & 0 & 0 & 4 & 1 & 20\end{bmatrix}\]
+\subsubsection*{6. F3 ← F3 − (3)F2}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & 0 & 0 & 1 & -1 & 0 \\ 0 & 1 & 1 & 1 & -1 & 0 \\ 0 & 0 & -3 & -3 & 4 & 40 \\ 0 & 0 & 2 & 0 & 1 & 30 \\ 0 & 0 & 0 & 4 & 1 & 20\end{bmatrix}\]
+\subsubsection*{7. F3 ← F3 / (-3)}
+Se divide cada entrada de la fila por el pivote para convertirlo en 1.\par
+\[\begin{bmatrix}1 & 0 & 0 & 1 & -1 & 0 \\ 0 & 1 & 1 & 1 & -1 & 0 \\ 0 & 0 & 1 & 1 & -4/3 & -40/3 \\ 0 & 0 & 2 & 0 & 1 & 30 \\ 0 & 0 & 0 & 4 & 1 & 20\end{bmatrix}\]
+\subsubsection*{8. F2 ← F2 − (1)F3}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & 0 & 0 & 1 & -1 & 0 \\ 0 & 1 & 0 & 0 & 1/3 & 40/3 \\ 0 & 0 & 1 & 1 & -4/3 & -40/3 \\ 0 & 0 & 2 & 0 & 1 & 30 \\ 0 & 0 & 0 & 4 & 1 & 20\end{bmatrix}\]
+\subsubsection*{9. F4 ← F4 − (2)F3}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & 0 & 0 & 1 & -1 & 0 \\ 0 & 1 & 0 & 0 & 1/3 & 40/3 \\ 0 & 0 & 1 & 1 & -4/3 & -40/3 \\ 0 & 0 & 0 & -2 & 11/3 & 170/3 \\ 0 & 0 & 0 & 4 & 1 & 20\end{bmatrix}\]
+\subsubsection*{10. F4 ← F4 / (-2)}
+Se divide cada entrada de la fila por el pivote para convertirlo en 1.\par
+\[\begin{bmatrix}1 & 0 & 0 & 1 & -1 & 0 \\ 0 & 1 & 0 & 0 & 1/3 & 40/3 \\ 0 & 0 & 1 & 1 & -4/3 & -40/3 \\ 0 & 0 & 0 & 1 & -11/6 & -85/3 \\ 0 & 0 & 0 & 4 & 1 & 20\end{bmatrix}\]
+\subsubsection*{11. F1 ← F1 − (1)F4}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & 0 & 0 & 0 & 5/6 & 85/3 \\ 0 & 1 & 0 & 0 & 1/3 & 40/3 \\ 0 & 0 & 1 & 1 & -4/3 & -40/3 \\ 0 & 0 & 0 & 1 & -11/6 & -85/3 \\ 0 & 0 & 0 & 4 & 1 & 20\end{bmatrix}\]
+\subsubsection*{12. F3 ← F3 − (1)F4}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & 0 & 0 & 0 & 5/6 & 85/3 \\ 0 & 1 & 0 & 0 & 1/3 & 40/3 \\ 0 & 0 & 1 & 0 & 1/2 & 15 \\ 0 & 0 & 0 & 1 & -11/6 & -85/3 \\ 0 & 0 & 0 & 4 & 1 & 20\end{bmatrix}\]
+\subsubsection*{13. F5 ← F5 − (4)F4}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & 0 & 0 & 0 & 5/6 & 85/3 \\ 0 & 1 & 0 & 0 & 1/3 & 40/3 \\ 0 & 0 & 1 & 0 & 1/2 & 15 \\ 0 & 0 & 0 & 1 & -11/6 & -85/3 \\ 0 & 0 & 0 & 0 & 25/3 & 400/3\end{bmatrix}\]
+\subsubsection*{14. F5 ← F5 / (25/3)}
+Se divide cada entrada de la fila por el pivote para convertirlo en 1.\par
+\[\begin{bmatrix}1 & 0 & 0 & 0 & 5/6 & 85/3 \\ 0 & 1 & 0 & 0 & 1/3 & 40/3 \\ 0 & 0 & 1 & 0 & 1/2 & 15 \\ 0 & 0 & 0 & 1 & -11/6 & -85/3 \\ 0 & 0 & 0 & 0 & 1 & 16\end{bmatrix}\]
+\subsubsection*{15. F1 ← F1 − (5/6)F5}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & 0 & 0 & 0 & 0 & 15 \\ 0 & 1 & 0 & 0 & 1/3 & 40/3 \\ 0 & 0 & 1 & 0 & 1/2 & 15 \\ 0 & 0 & 0 & 1 & -11/6 & -85/3 \\ 0 & 0 & 0 & 0 & 1 & 16\end{bmatrix}\]
+\subsubsection*{16. F2 ← F2 − (1/3)F5}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & 0 & 0 & 0 & 0 & 15 \\ 0 & 1 & 0 & 0 & 0 & 8 \\ 0 & 0 & 1 & 0 & 1/2 & 15 \\ 0 & 0 & 0 & 1 & -11/6 & -85/3 \\ 0 & 0 & 0 & 0 & 1 & 16\end{bmatrix}\]
+\subsubsection*{17. F3 ← F3 − (1/2)F5}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & 0 & 0 & 0 & 0 & 15 \\ 0 & 1 & 0 & 0 & 0 & 8 \\ 0 & 0 & 1 & 0 & 0 & 7 \\ 0 & 0 & 0 & 1 & -11/6 & -85/3 \\ 0 & 0 & 0 & 0 & 1 & 16\end{bmatrix}\]
+\subsubsection*{18. F4 ← F4 − (-11/6)F5}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & 0 & 0 & 0 & 0 & 15 \\ 0 & 1 & 0 & 0 & 0 & 8 \\ 0 & 0 & 1 & 0 & 0 & 7 \\ 0 & 0 & 0 & 1 & 0 & 1 \\ 0 & 0 & 0 & 0 & 1 & 16\end{bmatrix}\]
+\subsubsection*{19. Interpretar las corrientes y valores}
+I1 = 15 A; I2 = 8 A; I3 = 7 A; I4 = 1 A; I5 = 16 A.\par
+\subsubsection*{20. Comprobar todas las ecuaciones}
+A·x−b = [0, 0, 0, 0, 0]. El residuo nulo verifica simultáneamente las ecuaciones del circuito.\par
+\textbf{Respuesta:} I1 = 15 A; I2 = 8 A; I3 = 7 A; I4 = 1 A; I5 = 16 A.\par
+\clearpage\subsection{2 · Corrientes del circuito}
+\textbf{Enunciado.} Determine las corrientes desconocidas del circuito 2. Use las polaridades y datos que aparecen en la figura.\par
+\includegraphics[width=.65\linewidth]{enunciados/circuito_2.png}
+\subsubsection*{1. Leer polaridades y fijar sentidos}
+Las flechas que se indican aquí son la convención elegida para las incógnitas. Un valor negativo significa que la corriente real circula en el sentido contrario. I1: b→a; I2: b→c; I3: b→f; I4: d→c; I5: c→f\par
+\subsubsection*{2. Aplicar Kirchhoff y Ohm}
+En un nodo, suma de corrientes entrantes = salientes. En una rama resistiva, V=RI. Para una fuente, la polaridad +/− fija el salto de potencial.\par
+\subsubsection*{3. Construir cada ecuación}
+I1+I2+I3=0 (nodo b); −I2−I4+I5=0 (nodo c); 5I3=20 (resistor diagonal); 2I2+6I5=20 (malla izquierda); I4+6I5=40 (malla derecha)\par
+\subsubsection*{4. Resolver el sistema}
+Se escribe la matriz aumentada. Cada operación modifica toda la fila, incluido el término independiente.\par
+\[\begin{bmatrix}1 & 1 & 1 & 0 & 0 & 0 \\ 0 & -1 & 0 & -1 & 1 & 0 \\ 0 & 0 & 5 & 0 & 0 & 20 \\ 0 & 2 & 0 & 0 & 6 & 20 \\ 0 & 0 & 0 & 1 & 6 & 40\end{bmatrix}\]
+\subsubsection*{5. F2 ← F2 / (-1)}
+Se divide cada entrada de la fila por el pivote para convertirlo en 1.\par
+\[\begin{bmatrix}1 & 1 & 1 & 0 & 0 & 0 \\ 0 & 1 & 0 & 1 & -1 & 0 \\ 0 & 0 & 5 & 0 & 0 & 20 \\ 0 & 2 & 0 & 0 & 6 & 20 \\ 0 & 0 & 0 & 1 & 6 & 40\end{bmatrix}\]
+\subsubsection*{6. F1 ← F1 − (1)F2}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & 0 & 1 & -1 & 1 & 0 \\ 0 & 1 & 0 & 1 & -1 & 0 \\ 0 & 0 & 5 & 0 & 0 & 20 \\ 0 & 2 & 0 & 0 & 6 & 20 \\ 0 & 0 & 0 & 1 & 6 & 40\end{bmatrix}\]
+\subsubsection*{7. F4 ← F4 − (2)F2}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & 0 & 1 & -1 & 1 & 0 \\ 0 & 1 & 0 & 1 & -1 & 0 \\ 0 & 0 & 5 & 0 & 0 & 20 \\ 0 & 0 & 0 & -2 & 8 & 20 \\ 0 & 0 & 0 & 1 & 6 & 40\end{bmatrix}\]
+\subsubsection*{8. F3 ← F3 / (5)}
+Se divide cada entrada de la fila por el pivote para convertirlo en 1.\par
+\[\begin{bmatrix}1 & 0 & 1 & -1 & 1 & 0 \\ 0 & 1 & 0 & 1 & -1 & 0 \\ 0 & 0 & 1 & 0 & 0 & 4 \\ 0 & 0 & 0 & -2 & 8 & 20 \\ 0 & 0 & 0 & 1 & 6 & 40\end{bmatrix}\]
+\subsubsection*{9. F1 ← F1 − (1)F3}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & 0 & 0 & -1 & 1 & -4 \\ 0 & 1 & 0 & 1 & -1 & 0 \\ 0 & 0 & 1 & 0 & 0 & 4 \\ 0 & 0 & 0 & -2 & 8 & 20 \\ 0 & 0 & 0 & 1 & 6 & 40\end{bmatrix}\]
+\subsubsection*{10. F4 ← F4 / (-2)}
+Se divide cada entrada de la fila por el pivote para convertirlo en 1.\par
+\[\begin{bmatrix}1 & 0 & 0 & -1 & 1 & -4 \\ 0 & 1 & 0 & 1 & -1 & 0 \\ 0 & 0 & 1 & 0 & 0 & 4 \\ 0 & 0 & 0 & 1 & -4 & -10 \\ 0 & 0 & 0 & 1 & 6 & 40\end{bmatrix}\]
+\subsubsection*{11. F1 ← F1 − (-1)F4}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & 0 & 0 & 0 & -3 & -14 \\ 0 & 1 & 0 & 1 & -1 & 0 \\ 0 & 0 & 1 & 0 & 0 & 4 \\ 0 & 0 & 0 & 1 & -4 & -10 \\ 0 & 0 & 0 & 1 & 6 & 40\end{bmatrix}\]
+\subsubsection*{12. F2 ← F2 − (1)F4}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & 0 & 0 & 0 & -3 & -14 \\ 0 & 1 & 0 & 0 & 3 & 10 \\ 0 & 0 & 1 & 0 & 0 & 4 \\ 0 & 0 & 0 & 1 & -4 & -10 \\ 0 & 0 & 0 & 1 & 6 & 40\end{bmatrix}\]
+\subsubsection*{13. F5 ← F5 − (1)F4}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & 0 & 0 & 0 & -3 & -14 \\ 0 & 1 & 0 & 0 & 3 & 10 \\ 0 & 0 & 1 & 0 & 0 & 4 \\ 0 & 0 & 0 & 1 & -4 & -10 \\ 0 & 0 & 0 & 0 & 10 & 50\end{bmatrix}\]
+\subsubsection*{14. F5 ← F5 / (10)}
+Se divide cada entrada de la fila por el pivote para convertirlo en 1.\par
+\[\begin{bmatrix}1 & 0 & 0 & 0 & -3 & -14 \\ 0 & 1 & 0 & 0 & 3 & 10 \\ 0 & 0 & 1 & 0 & 0 & 4 \\ 0 & 0 & 0 & 1 & -4 & -10 \\ 0 & 0 & 0 & 0 & 1 & 5\end{bmatrix}\]
+\subsubsection*{15. F1 ← F1 − (-3)F5}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & 0 & 0 & 0 & 0 & 1 \\ 0 & 1 & 0 & 0 & 3 & 10 \\ 0 & 0 & 1 & 0 & 0 & 4 \\ 0 & 0 & 0 & 1 & -4 & -10 \\ 0 & 0 & 0 & 0 & 1 & 5\end{bmatrix}\]
+\subsubsection*{16. F2 ← F2 − (3)F5}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & 0 & 0 & 0 & 0 & 1 \\ 0 & 1 & 0 & 0 & 0 & -5 \\ 0 & 0 & 1 & 0 & 0 & 4 \\ 0 & 0 & 0 & 1 & -4 & -10 \\ 0 & 0 & 0 & 0 & 1 & 5\end{bmatrix}\]
+\subsubsection*{17. F4 ← F4 − (-4)F5}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & 0 & 0 & 0 & 0 & 1 \\ 0 & 1 & 0 & 0 & 0 & -5 \\ 0 & 0 & 1 & 0 & 0 & 4 \\ 0 & 0 & 0 & 1 & 0 & 10 \\ 0 & 0 & 0 & 0 & 1 & 5\end{bmatrix}\]
+\subsubsection*{18. Interpretar las corrientes y valores}
+I1 = 1 A; I2 = -5 A; I3 = 4 A; I4 = 10 A; I5 = 5 A.\par
+\subsubsection*{19. Comprobar todas las ecuaciones}
+A·x−b = [0, 0, 0, 0, 0]. El residuo nulo verifica simultáneamente las ecuaciones del circuito.\par
+\textbf{Respuesta:} I1 = 1 A; I2 = -5 A; I3 = 4 A; I4 = 10 A; I5 = 5 A.\par
+\clearpage\subsection{3 · Corrientes del circuito}
+\textbf{Enunciado.} Determine las corrientes desconocidas del circuito 3. Use las polaridades y datos que aparecen en la figura.\par
+\includegraphics[width=.65\linewidth]{enunciados/circuito_3.png}
+\subsubsection*{1. Leer polaridades y fijar sentidos}
+Las flechas que se indican aquí son la convención elegida para las incógnitas. Un valor negativo significa que la corriente real circula en el sentido contrario. I1: f→c; I2: b→c; I3: c→d; I4: f→d; I5: e→f\par
+\subsubsection*{2. Aplicar Kirchhoff y Ohm}
+En un nodo, suma de corrientes entrantes = salientes. En una rama resistiva, V=RI. Para una fuente, la polaridad +/− fija el salto de potencial.\par
+\subsubsection*{3. Construir cada ecuación}
+I1+I2−I3=0; 10I2=−100; 20I3=100+200; 40I4=200; I5−I3−I4=0\par
+\subsubsection*{4. Resolver el sistema}
+Se escribe la matriz aumentada. Cada operación modifica toda la fila, incluido el término independiente.\par
+\[\begin{bmatrix}1 & 1 & -1 & 0 & 0 & 0 \\ 0 & 10 & 0 & 0 & 0 & -100 \\ 0 & 0 & 20 & 0 & 0 & 300 \\ 0 & 0 & 0 & 40 & 0 & 200 \\ 0 & 0 & -1 & -1 & 1 & 0\end{bmatrix}\]
+\subsubsection*{5. F2 ← F2 / (10)}
+Se divide cada entrada de la fila por el pivote para convertirlo en 1.\par
+\[\begin{bmatrix}1 & 1 & -1 & 0 & 0 & 0 \\ 0 & 1 & 0 & 0 & 0 & -10 \\ 0 & 0 & 20 & 0 & 0 & 300 \\ 0 & 0 & 0 & 40 & 0 & 200 \\ 0 & 0 & -1 & -1 & 1 & 0\end{bmatrix}\]
+\subsubsection*{6. F1 ← F1 − (1)F2}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & 0 & -1 & 0 & 0 & 10 \\ 0 & 1 & 0 & 0 & 0 & -10 \\ 0 & 0 & 20 & 0 & 0 & 300 \\ 0 & 0 & 0 & 40 & 0 & 200 \\ 0 & 0 & -1 & -1 & 1 & 0\end{bmatrix}\]
+\subsubsection*{7. F3 ← F3 / (20)}
+Se divide cada entrada de la fila por el pivote para convertirlo en 1.\par
+\[\begin{bmatrix}1 & 0 & -1 & 0 & 0 & 10 \\ 0 & 1 & 0 & 0 & 0 & -10 \\ 0 & 0 & 1 & 0 & 0 & 15 \\ 0 & 0 & 0 & 40 & 0 & 200 \\ 0 & 0 & -1 & -1 & 1 & 0\end{bmatrix}\]
+\subsubsection*{8. F1 ← F1 − (-1)F3}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & 0 & 0 & 0 & 0 & 25 \\ 0 & 1 & 0 & 0 & 0 & -10 \\ 0 & 0 & 1 & 0 & 0 & 15 \\ 0 & 0 & 0 & 40 & 0 & 200 \\ 0 & 0 & -1 & -1 & 1 & 0\end{bmatrix}\]
+\subsubsection*{9. F5 ← F5 − (-1)F3}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & 0 & 0 & 0 & 0 & 25 \\ 0 & 1 & 0 & 0 & 0 & -10 \\ 0 & 0 & 1 & 0 & 0 & 15 \\ 0 & 0 & 0 & 40 & 0 & 200 \\ 0 & 0 & 0 & -1 & 1 & 15\end{bmatrix}\]
+\subsubsection*{10. F4 ← F4 / (40)}
+Se divide cada entrada de la fila por el pivote para convertirlo en 1.\par
+\[\begin{bmatrix}1 & 0 & 0 & 0 & 0 & 25 \\ 0 & 1 & 0 & 0 & 0 & -10 \\ 0 & 0 & 1 & 0 & 0 & 15 \\ 0 & 0 & 0 & 1 & 0 & 5 \\ 0 & 0 & 0 & -1 & 1 & 15\end{bmatrix}\]
+\subsubsection*{11. F5 ← F5 − (-1)F4}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & 0 & 0 & 0 & 0 & 25 \\ 0 & 1 & 0 & 0 & 0 & -10 \\ 0 & 0 & 1 & 0 & 0 & 15 \\ 0 & 0 & 0 & 1 & 0 & 5 \\ 0 & 0 & 0 & 0 & 1 & 20\end{bmatrix}\]
+\subsubsection*{12. Interpretar las corrientes y valores}
+I1 = 25 A; I2 = -10 A; I3 = 15 A; I4 = 5 A; I5 = 20 A.\par
+\subsubsection*{13. Comprobar todas las ecuaciones}
+A·x−b = [0, 0, 0, 0, 0]. El residuo nulo verifica simultáneamente las ecuaciones del circuito.\par
+\textbf{Respuesta:} I1 = 25 A; I2 = -10 A; I3 = 15 A; I4 = 5 A; I5 = 20 A.\par
+\clearpage\subsection{4 · Corrientes del circuito}
+\textbf{Enunciado.} Determine las corrientes desconocidas del circuito 4. Use las polaridades y datos que aparecen en la figura.\par
+\includegraphics[width=.65\linewidth]{enunciados/circuito_4.png}
+\subsubsection*{1. Leer polaridades y fijar sentidos}
+Las flechas que se indican aquí son la convención elegida para las incógnitas. Un valor negativo significa que la corriente real circula en el sentido contrario. I1: b→a; I2: b→e; I3: e→d; I4: b→c; I5: d→b\par
+\subsubsection*{2. Aplicar Kirchhoff y Ohm}
+En un nodo, suma de corrientes entrantes = salientes. En una rama resistiva, V=RI. Para una fuente, la polaridad +/− fija el salto de potencial.\par
+\subsubsection*{3. Construir cada ecuación}
+3I1=300−150; 5I2=300; 4I4=300; I3−I1−I2=0; I5−I3−I4=0\par
+\subsubsection*{4. Resolver el sistema}
+Se escribe la matriz aumentada. Cada operación modifica toda la fila, incluido el término independiente.\par
+\[\begin{bmatrix}3 & 0 & 0 & 0 & 0 & 150 \\ 0 & 5 & 0 & 0 & 0 & 300 \\ 0 & 0 & 0 & 4 & 0 & 300 \\ -1 & -1 & 1 & 0 & 0 & 0 \\ 0 & 0 & -1 & -1 & 1 & 0\end{bmatrix}\]
+\subsubsection*{5. F1 ← F1 / (3)}
+Se divide cada entrada de la fila por el pivote para convertirlo en 1.\par
+\[\begin{bmatrix}1 & 0 & 0 & 0 & 0 & 50 \\ 0 & 5 & 0 & 0 & 0 & 300 \\ 0 & 0 & 0 & 4 & 0 & 300 \\ -1 & -1 & 1 & 0 & 0 & 0 \\ 0 & 0 & -1 & -1 & 1 & 0\end{bmatrix}\]
+\subsubsection*{6. F4 ← F4 − (-1)F1}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & 0 & 0 & 0 & 0 & 50 \\ 0 & 5 & 0 & 0 & 0 & 300 \\ 0 & 0 & 0 & 4 & 0 & 300 \\ 0 & -1 & 1 & 0 & 0 & 50 \\ 0 & 0 & -1 & -1 & 1 & 0\end{bmatrix}\]
+\subsubsection*{7. F2 ← F2 / (5)}
+Se divide cada entrada de la fila por el pivote para convertirlo en 1.\par
+\[\begin{bmatrix}1 & 0 & 0 & 0 & 0 & 50 \\ 0 & 1 & 0 & 0 & 0 & 60 \\ 0 & 0 & 0 & 4 & 0 & 300 \\ 0 & -1 & 1 & 0 & 0 & 50 \\ 0 & 0 & -1 & -1 & 1 & 0\end{bmatrix}\]
+\subsubsection*{8. F4 ← F4 − (-1)F2}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & 0 & 0 & 0 & 0 & 50 \\ 0 & 1 & 0 & 0 & 0 & 60 \\ 0 & 0 & 0 & 4 & 0 & 300 \\ 0 & 0 & 1 & 0 & 0 & 110 \\ 0 & 0 & -1 & -1 & 1 & 0\end{bmatrix}\]
+\subsubsection*{9. Intercambiar F4 y F3}
+Cambiar el orden de las ecuaciones conserva el conjunto de soluciones.\par
+\[\begin{bmatrix}1 & 0 & 0 & 0 & 0 & 50 \\ 0 & 1 & 0 & 0 & 0 & 60 \\ 0 & 0 & 1 & 0 & 0 & 110 \\ 0 & 0 & 0 & 4 & 0 & 300 \\ 0 & 0 & -1 & -1 & 1 & 0\end{bmatrix}\]
+\subsubsection*{10. F5 ← F5 − (-1)F3}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & 0 & 0 & 0 & 0 & 50 \\ 0 & 1 & 0 & 0 & 0 & 60 \\ 0 & 0 & 1 & 0 & 0 & 110 \\ 0 & 0 & 0 & 4 & 0 & 300 \\ 0 & 0 & 0 & -1 & 1 & 110\end{bmatrix}\]
+\subsubsection*{11. F4 ← F4 / (4)}
+Se divide cada entrada de la fila por el pivote para convertirlo en 1.\par
+\[\begin{bmatrix}1 & 0 & 0 & 0 & 0 & 50 \\ 0 & 1 & 0 & 0 & 0 & 60 \\ 0 & 0 & 1 & 0 & 0 & 110 \\ 0 & 0 & 0 & 1 & 0 & 75 \\ 0 & 0 & 0 & -1 & 1 & 110\end{bmatrix}\]
+\subsubsection*{12. F5 ← F5 − (-1)F4}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & 0 & 0 & 0 & 0 & 50 \\ 0 & 1 & 0 & 0 & 0 & 60 \\ 0 & 0 & 1 & 0 & 0 & 110 \\ 0 & 0 & 0 & 1 & 0 & 75 \\ 0 & 0 & 0 & 0 & 1 & 185\end{bmatrix}\]
+\subsubsection*{13. Interpretar las corrientes y valores}
+I1 = 50 A; I2 = 60 A; I3 = 110 A; I4 = 75 A; I5 = 185 A.\par
+\subsubsection*{14. Comprobar todas las ecuaciones}
+A·x−b = [0, 0, 0, 0, 0]. El residuo nulo verifica simultáneamente las ecuaciones del circuito.\par
+\textbf{Respuesta:} I1 = 50 A; I2 = 60 A; I3 = 110 A; I4 = 75 A; I5 = 185 A.\par
+\clearpage\subsection{5 · Valores desconocidos del circuito}
+\textbf{Enunciado.} Determine los valores desconocidos del circuito 5. Use las polaridades y datos que aparecen en la figura.\par
+\includegraphics[width=.65\linewidth]{enunciados/circuito_5.png}
+\subsubsection*{1. Leer polaridades y fijar sentidos}
+Las flechas que se indican aquí son la convención elegida para las incógnitas. Un valor negativo significa que la corriente real circula en el sentido contrario. I1: b→a; I2: c→d; E: Vc−Vd\par
+\subsubsection*{2. Aplicar Kirchhoff y Ohm}
+En un nodo, suma de corrientes entrantes = salientes. En una rama resistiva, V=RI. Para una fuente, la polaridad +/− fija el salto de potencial.\par
+\subsubsection*{3. Construir cada ecuación}
+I1+I2=13 (corriente central dada); (3+1)I1=80−60; (2+3)I2+E=80\par
+\subsubsection*{4. Resolver el sistema}
+Se escribe la matriz aumentada. Cada operación modifica toda la fila, incluido el término independiente.\par
+\[\begin{bmatrix}1 & 1 & 0 & 13 \\ 4 & 0 & 0 & 20 \\ 0 & 5 & 1 & 80\end{bmatrix}\]
+\subsubsection*{5. F2 ← F2 − (4)F1}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & 1 & 0 & 13 \\ 0 & -4 & 0 & -32 \\ 0 & 5 & 1 & 80\end{bmatrix}\]
+\subsubsection*{6. F2 ← F2 / (-4)}
+Se divide cada entrada de la fila por el pivote para convertirlo en 1.\par
+\[\begin{bmatrix}1 & 1 & 0 & 13 \\ 0 & 1 & 0 & 8 \\ 0 & 5 & 1 & 80\end{bmatrix}\]
+\subsubsection*{7. F1 ← F1 − (1)F2}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & 0 & 0 & 5 \\ 0 & 1 & 0 & 8 \\ 0 & 5 & 1 & 80\end{bmatrix}\]
+\subsubsection*{8. F3 ← F3 − (5)F2}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & 0 & 0 & 5 \\ 0 & 1 & 0 & 8 \\ 0 & 0 & 1 & 40\end{bmatrix}\]
+\subsubsection*{9. Interpretar las corrientes y valores}
+I1 = 5 A; I2 = 8 A; E = 40 V.\par
+\subsubsection*{10. Comprobar todas las ecuaciones}
+A·x−b = [0, 0, 0]. El residuo nulo verifica simultáneamente las ecuaciones del circuito.\par
+\textbf{Respuesta:} I1 = 5 A; I2 = 8 A; E = 40 V.\par
+\clearpage\subsection{6 · Valores desconocidos del circuito}
+\textbf{Enunciado.} Determine los valores desconocidos del circuito 6. Use las polaridades y datos que aparecen en la figura.\par
+\includegraphics[width=.65\linewidth]{enunciados/circuito_6.png}
+\subsubsection*{1. Leer polaridades y fijar sentidos}
+Las flechas que se indican aquí son la convención elegida para las incógnitas. Un valor negativo significa que la corriente real circula en el sentido contrario. I1: a→h; I2: c→b; I3: f→c; E2: Vb−Vg; E3: Vc−Vf; R\par
+\subsubsection*{2. Aplicar Kirchhoff y Ohm}
+En un nodo, suma de corrientes entrantes = salientes. En una rama resistiva, V=RI. Para una fuente, la polaridad +/− fija el salto de potencial.\par
+\subsubsection*{3. Construir cada ecuación}
+I1=5−3 (nodo g); I2−I1=3 (nodo b); I3=5+10 (nodo f); E2−5I1=10; E3−E2−2I2=0; E3−10R=0\par
+\subsubsection*{4. Resolver el sistema}
+Se escribe la matriz aumentada. Cada operación modifica toda la fila, incluido el término independiente.\par
+\[\begin{bmatrix}1 & 0 & 0 & 0 & 0 & 0 & 2 \\ -1 & 1 & 0 & 0 & 0 & 0 & 3 \\ 0 & 0 & 1 & 0 & 0 & 0 & 15 \\ -5 & 0 & 0 & 1 & 0 & 0 & 10 \\ 0 & -2 & 0 & -1 & 1 & 0 & 0 \\ 0 & 0 & 0 & 0 & 1 & -10 & 0\end{bmatrix}\]
+\subsubsection*{5. F2 ← F2 − (-1)F1}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & 0 & 0 & 0 & 0 & 0 & 2 \\ 0 & 1 & 0 & 0 & 0 & 0 & 5 \\ 0 & 0 & 1 & 0 & 0 & 0 & 15 \\ -5 & 0 & 0 & 1 & 0 & 0 & 10 \\ 0 & -2 & 0 & -1 & 1 & 0 & 0 \\ 0 & 0 & 0 & 0 & 1 & -10 & 0\end{bmatrix}\]
+\subsubsection*{6. F4 ← F4 − (-5)F1}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & 0 & 0 & 0 & 0 & 0 & 2 \\ 0 & 1 & 0 & 0 & 0 & 0 & 5 \\ 0 & 0 & 1 & 0 & 0 & 0 & 15 \\ 0 & 0 & 0 & 1 & 0 & 0 & 20 \\ 0 & -2 & 0 & -1 & 1 & 0 & 0 \\ 0 & 0 & 0 & 0 & 1 & -10 & 0\end{bmatrix}\]
+\subsubsection*{7. F5 ← F5 − (-2)F2}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & 0 & 0 & 0 & 0 & 0 & 2 \\ 0 & 1 & 0 & 0 & 0 & 0 & 5 \\ 0 & 0 & 1 & 0 & 0 & 0 & 15 \\ 0 & 0 & 0 & 1 & 0 & 0 & 20 \\ 0 & 0 & 0 & -1 & 1 & 0 & 10 \\ 0 & 0 & 0 & 0 & 1 & -10 & 0\end{bmatrix}\]
+\subsubsection*{8. F5 ← F5 − (-1)F4}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & 0 & 0 & 0 & 0 & 0 & 2 \\ 0 & 1 & 0 & 0 & 0 & 0 & 5 \\ 0 & 0 & 1 & 0 & 0 & 0 & 15 \\ 0 & 0 & 0 & 1 & 0 & 0 & 20 \\ 0 & 0 & 0 & 0 & 1 & 0 & 30 \\ 0 & 0 & 0 & 0 & 1 & -10 & 0\end{bmatrix}\]
+\subsubsection*{9. F6 ← F6 − (1)F5}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & 0 & 0 & 0 & 0 & 0 & 2 \\ 0 & 1 & 0 & 0 & 0 & 0 & 5 \\ 0 & 0 & 1 & 0 & 0 & 0 & 15 \\ 0 & 0 & 0 & 1 & 0 & 0 & 20 \\ 0 & 0 & 0 & 0 & 1 & 0 & 30 \\ 0 & 0 & 0 & 0 & 0 & -10 & -30\end{bmatrix}\]
+\subsubsection*{10. F6 ← F6 / (-10)}
+Se divide cada entrada de la fila por el pivote para convertirlo en 1.\par
+\[\begin{bmatrix}1 & 0 & 0 & 0 & 0 & 0 & 2 \\ 0 & 1 & 0 & 0 & 0 & 0 & 5 \\ 0 & 0 & 1 & 0 & 0 & 0 & 15 \\ 0 & 0 & 0 & 1 & 0 & 0 & 20 \\ 0 & 0 & 0 & 0 & 1 & 0 & 30 \\ 0 & 0 & 0 & 0 & 0 & 1 & 3\end{bmatrix}\]
+\subsubsection*{11. Interpretar las corrientes y valores}
+I1 = 2 A; I2 = 5 A; I3 = 15 A; E2 = 20 V; E3 = 30 V; R = 3 Ω.\par
+\subsubsection*{12. Comprobar todas las ecuaciones}
+A·x−b = [0, 0, 0, 0, 0, 0]. El residuo nulo verifica simultáneamente las ecuaciones del circuito.\par
+\textbf{Respuesta:} I1 = 2 A; I2 = 5 A; I3 = 15 A; E2 = 20 V; E3 = 30 V; R = 3 Ω.\par
+\clearpage\subsection{7 · Valores desconocidos del circuito}
+\textbf{Enunciado.} Determine los valores desconocidos del circuito 7. Use las polaridades y datos que aparecen en la figura.\par
+\includegraphics[width=.65\linewidth]{enunciados/circuito_7.png}
+\subsubsection*{1. Leer polaridades y fijar sentidos}
+Las flechas que se indican aquí son la convención elegida para las incógnitas. Un valor negativo significa que la corriente real circula en el sentido contrario. I1: f→a; I2: c→b; I3: b→e; I4: d→e; E: Vc−Ve; R\par
+\subsubsection*{2. Aplicar Kirchhoff y Ohm}
+En un nodo, suma de corrientes entrantes = salientes. En una rama resistiva, V=RI. Para una fuente, la polaridad +/− fija el salto de potencial.\par
+\subsubsection*{3. Construir cada ecuación}
+I2=42−28 (nodo c); I3+I4=42 (nodo e); 4I3−3I4=0 (ramas entre los mismos nodos); I1+I2−I3=0; E−2I2−4I3=0; 28R−2I2=0\par
+\subsubsection*{4. Resolver el sistema}
+Se escribe la matriz aumentada. Cada operación modifica toda la fila, incluido el término independiente.\par
+\[\begin{bmatrix}0 & 1 & 0 & 0 & 0 & 0 & 14 \\ 0 & 0 & 1 & 1 & 0 & 0 & 42 \\ 0 & 0 & 4 & -3 & 0 & 0 & 0 \\ 1 & 1 & -1 & 0 & 0 & 0 & 0 \\ 0 & -2 & -4 & 0 & 1 & 0 & 0 \\ 0 & -2 & 0 & 0 & 0 & 28 & 0\end{bmatrix}\]
+\subsubsection*{5. Intercambiar F4 y F1}
+Cambiar el orden de las ecuaciones conserva el conjunto de soluciones.\par
+\[\begin{bmatrix}1 & 1 & -1 & 0 & 0 & 0 & 0 \\ 0 & 0 & 1 & 1 & 0 & 0 & 42 \\ 0 & 0 & 4 & -3 & 0 & 0 & 0 \\ 0 & 1 & 0 & 0 & 0 & 0 & 14 \\ 0 & -2 & -4 & 0 & 1 & 0 & 0 \\ 0 & -2 & 0 & 0 & 0 & 28 & 0\end{bmatrix}\]
+\subsubsection*{6. Intercambiar F4 y F2}
+Cambiar el orden de las ecuaciones conserva el conjunto de soluciones.\par
+\[\begin{bmatrix}1 & 1 & -1 & 0 & 0 & 0 & 0 \\ 0 & 1 & 0 & 0 & 0 & 0 & 14 \\ 0 & 0 & 4 & -3 & 0 & 0 & 0 \\ 0 & 0 & 1 & 1 & 0 & 0 & 42 \\ 0 & -2 & -4 & 0 & 1 & 0 & 0 \\ 0 & -2 & 0 & 0 & 0 & 28 & 0\end{bmatrix}\]
+\subsubsection*{7. F1 ← F1 − (1)F2}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & 0 & -1 & 0 & 0 & 0 & -14 \\ 0 & 1 & 0 & 0 & 0 & 0 & 14 \\ 0 & 0 & 4 & -3 & 0 & 0 & 0 \\ 0 & 0 & 1 & 1 & 0 & 0 & 42 \\ 0 & -2 & -4 & 0 & 1 & 0 & 0 \\ 0 & -2 & 0 & 0 & 0 & 28 & 0\end{bmatrix}\]
+\subsubsection*{8. F5 ← F5 − (-2)F2}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & 0 & -1 & 0 & 0 & 0 & -14 \\ 0 & 1 & 0 & 0 & 0 & 0 & 14 \\ 0 & 0 & 4 & -3 & 0 & 0 & 0 \\ 0 & 0 & 1 & 1 & 0 & 0 & 42 \\ 0 & 0 & -4 & 0 & 1 & 0 & 28 \\ 0 & -2 & 0 & 0 & 0 & 28 & 0\end{bmatrix}\]
+\subsubsection*{9. F6 ← F6 − (-2)F2}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & 0 & -1 & 0 & 0 & 0 & -14 \\ 0 & 1 & 0 & 0 & 0 & 0 & 14 \\ 0 & 0 & 4 & -3 & 0 & 0 & 0 \\ 0 & 0 & 1 & 1 & 0 & 0 & 42 \\ 0 & 0 & -4 & 0 & 1 & 0 & 28 \\ 0 & 0 & 0 & 0 & 0 & 28 & 28\end{bmatrix}\]
+\subsubsection*{10. F3 ← F3 / (4)}
+Se divide cada entrada de la fila por el pivote para convertirlo en 1.\par
+\[\begin{bmatrix}1 & 0 & -1 & 0 & 0 & 0 & -14 \\ 0 & 1 & 0 & 0 & 0 & 0 & 14 \\ 0 & 0 & 1 & -3/4 & 0 & 0 & 0 \\ 0 & 0 & 1 & 1 & 0 & 0 & 42 \\ 0 & 0 & -4 & 0 & 1 & 0 & 28 \\ 0 & 0 & 0 & 0 & 0 & 28 & 28\end{bmatrix}\]
+\subsubsection*{11. F1 ← F1 − (-1)F3}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & 0 & 0 & -3/4 & 0 & 0 & -14 \\ 0 & 1 & 0 & 0 & 0 & 0 & 14 \\ 0 & 0 & 1 & -3/4 & 0 & 0 & 0 \\ 0 & 0 & 1 & 1 & 0 & 0 & 42 \\ 0 & 0 & -4 & 0 & 1 & 0 & 28 \\ 0 & 0 & 0 & 0 & 0 & 28 & 28\end{bmatrix}\]
+\subsubsection*{12. F4 ← F4 − (1)F3}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & 0 & 0 & -3/4 & 0 & 0 & -14 \\ 0 & 1 & 0 & 0 & 0 & 0 & 14 \\ 0 & 0 & 1 & -3/4 & 0 & 0 & 0 \\ 0 & 0 & 0 & 7/4 & 0 & 0 & 42 \\ 0 & 0 & -4 & 0 & 1 & 0 & 28 \\ 0 & 0 & 0 & 0 & 0 & 28 & 28\end{bmatrix}\]
+\subsubsection*{13. F5 ← F5 − (-4)F3}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & 0 & 0 & -3/4 & 0 & 0 & -14 \\ 0 & 1 & 0 & 0 & 0 & 0 & 14 \\ 0 & 0 & 1 & -3/4 & 0 & 0 & 0 \\ 0 & 0 & 0 & 7/4 & 0 & 0 & 42 \\ 0 & 0 & 0 & -3 & 1 & 0 & 28 \\ 0 & 0 & 0 & 0 & 0 & 28 & 28\end{bmatrix}\]
+\subsubsection*{14. F4 ← F4 / (7/4)}
+Se divide cada entrada de la fila por el pivote para convertirlo en 1.\par
+\[\begin{bmatrix}1 & 0 & 0 & -3/4 & 0 & 0 & -14 \\ 0 & 1 & 0 & 0 & 0 & 0 & 14 \\ 0 & 0 & 1 & -3/4 & 0 & 0 & 0 \\ 0 & 0 & 0 & 1 & 0 & 0 & 24 \\ 0 & 0 & 0 & -3 & 1 & 0 & 28 \\ 0 & 0 & 0 & 0 & 0 & 28 & 28\end{bmatrix}\]
+\subsubsection*{15. F1 ← F1 − (-3/4)F4}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & 0 & 0 & 0 & 0 & 0 & 4 \\ 0 & 1 & 0 & 0 & 0 & 0 & 14 \\ 0 & 0 & 1 & -3/4 & 0 & 0 & 0 \\ 0 & 0 & 0 & 1 & 0 & 0 & 24 \\ 0 & 0 & 0 & -3 & 1 & 0 & 28 \\ 0 & 0 & 0 & 0 & 0 & 28 & 28\end{bmatrix}\]
+\subsubsection*{16. F3 ← F3 − (-3/4)F4}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & 0 & 0 & 0 & 0 & 0 & 4 \\ 0 & 1 & 0 & 0 & 0 & 0 & 14 \\ 0 & 0 & 1 & 0 & 0 & 0 & 18 \\ 0 & 0 & 0 & 1 & 0 & 0 & 24 \\ 0 & 0 & 0 & -3 & 1 & 0 & 28 \\ 0 & 0 & 0 & 0 & 0 & 28 & 28\end{bmatrix}\]
+\subsubsection*{17. F5 ← F5 − (-3)F4}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & 0 & 0 & 0 & 0 & 0 & 4 \\ 0 & 1 & 0 & 0 & 0 & 0 & 14 \\ 0 & 0 & 1 & 0 & 0 & 0 & 18 \\ 0 & 0 & 0 & 1 & 0 & 0 & 24 \\ 0 & 0 & 0 & 0 & 1 & 0 & 100 \\ 0 & 0 & 0 & 0 & 0 & 28 & 28\end{bmatrix}\]
+\subsubsection*{18. F6 ← F6 / (28)}
+Se divide cada entrada de la fila por el pivote para convertirlo en 1.\par
+\[\begin{bmatrix}1 & 0 & 0 & 0 & 0 & 0 & 4 \\ 0 & 1 & 0 & 0 & 0 & 0 & 14 \\ 0 & 0 & 1 & 0 & 0 & 0 & 18 \\ 0 & 0 & 0 & 1 & 0 & 0 & 24 \\ 0 & 0 & 0 & 0 & 1 & 0 & 100 \\ 0 & 0 & 0 & 0 & 0 & 1 & 1\end{bmatrix}\]
+\subsubsection*{19. Interpretar las corrientes y valores}
+I1 = 4 A; I2 = 14 A; I3 = 18 A; I4 = 24 A; E = 100 V; R = 1 Ω.\par
+\subsubsection*{20. Comprobar todas las ecuaciones}
+A·x−b = [0, 0, 0, 0, 0, 0]. El residuo nulo verifica simultáneamente las ecuaciones del circuito.\par
+\textbf{Respuesta:} I1 = 4 A; I2 = 14 A; I3 = 18 A; I4 = 24 A; E = 100 V; R = 1 Ω.\par
+\clearpage\subsection{8 · Valores desconocidos del circuito}
+\textbf{Enunciado.} Determine los valores desconocidos del circuito 8. Use las polaridades y datos que aparecen en la figura.\par
+\includegraphics[width=.65\linewidth]{enunciados/circuito_8.png}
+\subsubsection*{1. Leer polaridades y fijar sentidos}
+Las flechas que se indican aquí son la convención elegida para las incógnitas. Un valor negativo significa que la corriente real circula en el sentido contrario. I1: b→a; I2: d→c; I3: f→g; I4: misma rama f→g; E1: Vb−Va; E2: Ve−Vh\par
+\subsubsection*{2. Aplicar Kirchhoff y Ohm}
+En un nodo, suma de corrientes entrantes = salientes. En una rama resistiva, V=RI. Para una fuente, la polaridad +/− fija el salto de potencial.\par
+\subsubsection*{3. Construir cada ecuación}
+I2−I1=19 (nodo b); I3−I4=0 (misma rama); I1+I4=50 (nodo g); 2I2=8(I3−19) (ramas superiores); E1=10I3−5I1; E2=10I3+2I2\par
+\subsubsection*{4. Resolver el sistema}
+Se escribe la matriz aumentada. Cada operación modifica toda la fila, incluido el término independiente.\par
+\[\begin{bmatrix}-1 & 1 & 0 & 0 & 0 & 0 & 19 \\ 0 & 0 & 1 & -1 & 0 & 0 & 0 \\ 1 & 0 & 0 & 1 & 0 & 0 & 50 \\ 0 & 2 & -8 & 0 & 0 & 0 & -152 \\ 5 & 0 & -10 & 0 & 1 & 0 & 0 \\ 0 & -2 & -10 & 0 & 0 & 1 & 0\end{bmatrix}\]
+\subsubsection*{5. F1 ← F1 / (-1)}
+Se divide cada entrada de la fila por el pivote para convertirlo en 1.\par
+\[\begin{bmatrix}1 & -1 & 0 & 0 & 0 & 0 & -19 \\ 0 & 0 & 1 & -1 & 0 & 0 & 0 \\ 1 & 0 & 0 & 1 & 0 & 0 & 50 \\ 0 & 2 & -8 & 0 & 0 & 0 & -152 \\ 5 & 0 & -10 & 0 & 1 & 0 & 0 \\ 0 & -2 & -10 & 0 & 0 & 1 & 0\end{bmatrix}\]
+\subsubsection*{6. F3 ← F3 − (1)F1}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & -1 & 0 & 0 & 0 & 0 & -19 \\ 0 & 0 & 1 & -1 & 0 & 0 & 0 \\ 0 & 1 & 0 & 1 & 0 & 0 & 69 \\ 0 & 2 & -8 & 0 & 0 & 0 & -152 \\ 5 & 0 & -10 & 0 & 1 & 0 & 0 \\ 0 & -2 & -10 & 0 & 0 & 1 & 0\end{bmatrix}\]
+\subsubsection*{7. F5 ← F5 − (5)F1}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & -1 & 0 & 0 & 0 & 0 & -19 \\ 0 & 0 & 1 & -1 & 0 & 0 & 0 \\ 0 & 1 & 0 & 1 & 0 & 0 & 69 \\ 0 & 2 & -8 & 0 & 0 & 0 & -152 \\ 0 & 5 & -10 & 0 & 1 & 0 & 95 \\ 0 & -2 & -10 & 0 & 0 & 1 & 0\end{bmatrix}\]
+\subsubsection*{8. Intercambiar F3 y F2}
+Cambiar el orden de las ecuaciones conserva el conjunto de soluciones.\par
+\[\begin{bmatrix}1 & -1 & 0 & 0 & 0 & 0 & -19 \\ 0 & 1 & 0 & 1 & 0 & 0 & 69 \\ 0 & 0 & 1 & -1 & 0 & 0 & 0 \\ 0 & 2 & -8 & 0 & 0 & 0 & -152 \\ 0 & 5 & -10 & 0 & 1 & 0 & 95 \\ 0 & -2 & -10 & 0 & 0 & 1 & 0\end{bmatrix}\]
+\subsubsection*{9. F1 ← F1 − (-1)F2}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & 0 & 0 & 1 & 0 & 0 & 50 \\ 0 & 1 & 0 & 1 & 0 & 0 & 69 \\ 0 & 0 & 1 & -1 & 0 & 0 & 0 \\ 0 & 2 & -8 & 0 & 0 & 0 & -152 \\ 0 & 5 & -10 & 0 & 1 & 0 & 95 \\ 0 & -2 & -10 & 0 & 0 & 1 & 0\end{bmatrix}\]
+\subsubsection*{10. F4 ← F4 − (2)F2}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & 0 & 0 & 1 & 0 & 0 & 50 \\ 0 & 1 & 0 & 1 & 0 & 0 & 69 \\ 0 & 0 & 1 & -1 & 0 & 0 & 0 \\ 0 & 0 & -8 & -2 & 0 & 0 & -290 \\ 0 & 5 & -10 & 0 & 1 & 0 & 95 \\ 0 & -2 & -10 & 0 & 0 & 1 & 0\end{bmatrix}\]
+\subsubsection*{11. F5 ← F5 − (5)F2}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & 0 & 0 & 1 & 0 & 0 & 50 \\ 0 & 1 & 0 & 1 & 0 & 0 & 69 \\ 0 & 0 & 1 & -1 & 0 & 0 & 0 \\ 0 & 0 & -8 & -2 & 0 & 0 & -290 \\ 0 & 0 & -10 & -5 & 1 & 0 & -250 \\ 0 & -2 & -10 & 0 & 0 & 1 & 0\end{bmatrix}\]
+\subsubsection*{12. F6 ← F6 − (-2)F2}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & 0 & 0 & 1 & 0 & 0 & 50 \\ 0 & 1 & 0 & 1 & 0 & 0 & 69 \\ 0 & 0 & 1 & -1 & 0 & 0 & 0 \\ 0 & 0 & -8 & -2 & 0 & 0 & -290 \\ 0 & 0 & -10 & -5 & 1 & 0 & -250 \\ 0 & 0 & -10 & 2 & 0 & 1 & 138\end{bmatrix}\]
+\subsubsection*{13. F4 ← F4 − (-8)F3}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & 0 & 0 & 1 & 0 & 0 & 50 \\ 0 & 1 & 0 & 1 & 0 & 0 & 69 \\ 0 & 0 & 1 & -1 & 0 & 0 & 0 \\ 0 & 0 & 0 & -10 & 0 & 0 & -290 \\ 0 & 0 & -10 & -5 & 1 & 0 & -250 \\ 0 & 0 & -10 & 2 & 0 & 1 & 138\end{bmatrix}\]
+\subsubsection*{14. F5 ← F5 − (-10)F3}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & 0 & 0 & 1 & 0 & 0 & 50 \\ 0 & 1 & 0 & 1 & 0 & 0 & 69 \\ 0 & 0 & 1 & -1 & 0 & 0 & 0 \\ 0 & 0 & 0 & -10 & 0 & 0 & -290 \\ 0 & 0 & 0 & -15 & 1 & 0 & -250 \\ 0 & 0 & -10 & 2 & 0 & 1 & 138\end{bmatrix}\]
+\subsubsection*{15. F6 ← F6 − (-10)F3}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & 0 & 0 & 1 & 0 & 0 & 50 \\ 0 & 1 & 0 & 1 & 0 & 0 & 69 \\ 0 & 0 & 1 & -1 & 0 & 0 & 0 \\ 0 & 0 & 0 & -10 & 0 & 0 & -290 \\ 0 & 0 & 0 & -15 & 1 & 0 & -250 \\ 0 & 0 & 0 & -8 & 0 & 1 & 138\end{bmatrix}\]
+\subsubsection*{16. F4 ← F4 / (-10)}
+Se divide cada entrada de la fila por el pivote para convertirlo en 1.\par
+\[\begin{bmatrix}1 & 0 & 0 & 1 & 0 & 0 & 50 \\ 0 & 1 & 0 & 1 & 0 & 0 & 69 \\ 0 & 0 & 1 & -1 & 0 & 0 & 0 \\ 0 & 0 & 0 & 1 & 0 & 0 & 29 \\ 0 & 0 & 0 & -15 & 1 & 0 & -250 \\ 0 & 0 & 0 & -8 & 0 & 1 & 138\end{bmatrix}\]
+\subsubsection*{17. F1 ← F1 − (1)F4}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & 0 & 0 & 0 & 0 & 0 & 21 \\ 0 & 1 & 0 & 1 & 0 & 0 & 69 \\ 0 & 0 & 1 & -1 & 0 & 0 & 0 \\ 0 & 0 & 0 & 1 & 0 & 0 & 29 \\ 0 & 0 & 0 & -15 & 1 & 0 & -250 \\ 0 & 0 & 0 & -8 & 0 & 1 & 138\end{bmatrix}\]
+\subsubsection*{18. F2 ← F2 − (1)F4}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & 0 & 0 & 0 & 0 & 0 & 21 \\ 0 & 1 & 0 & 0 & 0 & 0 & 40 \\ 0 & 0 & 1 & -1 & 0 & 0 & 0 \\ 0 & 0 & 0 & 1 & 0 & 0 & 29 \\ 0 & 0 & 0 & -15 & 1 & 0 & -250 \\ 0 & 0 & 0 & -8 & 0 & 1 & 138\end{bmatrix}\]
+\subsubsection*{19. F3 ← F3 − (-1)F4}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & 0 & 0 & 0 & 0 & 0 & 21 \\ 0 & 1 & 0 & 0 & 0 & 0 & 40 \\ 0 & 0 & 1 & 0 & 0 & 0 & 29 \\ 0 & 0 & 0 & 1 & 0 & 0 & 29 \\ 0 & 0 & 0 & -15 & 1 & 0 & -250 \\ 0 & 0 & 0 & -8 & 0 & 1 & 138\end{bmatrix}\]
+\subsubsection*{20. F5 ← F5 − (-15)F4}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & 0 & 0 & 0 & 0 & 0 & 21 \\ 0 & 1 & 0 & 0 & 0 & 0 & 40 \\ 0 & 0 & 1 & 0 & 0 & 0 & 29 \\ 0 & 0 & 0 & 1 & 0 & 0 & 29 \\ 0 & 0 & 0 & 0 & 1 & 0 & 185 \\ 0 & 0 & 0 & -8 & 0 & 1 & 138\end{bmatrix}\]
+\subsubsection*{21. F6 ← F6 − (-8)F4}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & 0 & 0 & 0 & 0 & 0 & 21 \\ 0 & 1 & 0 & 0 & 0 & 0 & 40 \\ 0 & 0 & 1 & 0 & 0 & 0 & 29 \\ 0 & 0 & 0 & 1 & 0 & 0 & 29 \\ 0 & 0 & 0 & 0 & 1 & 0 & 185 \\ 0 & 0 & 0 & 0 & 0 & 1 & 370\end{bmatrix}\]
+\subsubsection*{22. Interpretar las corrientes y valores}
+I1 = 21 A; I2 = 40 A; I3 = 29 A; I4 = 29 A; E1 = 185 V; E2 = 370 V.\par
+\subsubsection*{23. Comprobar todas las ecuaciones}
+A·x−b = [0, 0, 0, 0, 0, 0]. El residuo nulo verifica simultáneamente las ecuaciones del circuito.\par
+\textbf{Respuesta:} I1 = 21 A; I2 = 40 A; I3 = 29 A; I4 = 29 A; E1 = 185 V; E2 = 370 V.\par
+\clearpage\section{Sección 2.5}
+\subsection*{Convención por columnas}
+Tij es la probabilidad de pasar del estado j al i. Una matriz de transición es cuadrada, no negativa y sus columnas suman 1.\par
+\subsection*{Evolución de estados}
+x(k+1)=T x(k), así que x(k)=T\textasciicircum{}k x(0). Cada estado debe tener componentes no negativas y suma 1.\par
+\subsection*{Regularidad}
+Una transición es regular si alguna potencia tiene todas sus entradas estrictamente positivas. Encontrar ceros en unas pocas potencias no basta para demostrar que no es regular: se necesita un cero persistente u otro argumento.\par
+\subsection*{Equilibrio}
+El estado estacionario satisface Tu=u y suma(u)=1. Una matriz regular tiene un único equilibrio al que convergen todos los estados iniciales. La recíproca no es cierta: el ejercicio 9 es un contraejemplo.\par
+\clearpage\subsection{1 · Matrices de transición}
+\textbf{Enunciado.} Determine cuáles de las matrices (a)–(d) del enunciado pueden ser matrices de transición de un proceso de Markov. Se usa la convención por columnas.\par
+\subsubsection*{1. Inciso (a): datos}
+\par
+\[\begin{bmatrix}3/10 & 7/10 \\ 2/5 & 3/5\end{bmatrix}\]
+\subsubsection*{2. Comprobar signos y columnas}
+Entradas no negativas: True. Sumas de columnas: [7/10, 13/10].\par
+\subsubsection*{3. Conclusión (a)}
+No cumple: no todas las columnas suman 1.\par
+\subsubsection*{4. Inciso (b): datos}
+\par
+\[\begin{bmatrix}1/5 & 3/10 & 1/10 \\ 4/5 & 1/2 & 7/10 \\ 0 & 1/5 & 1/5\end{bmatrix}\]
+\subsubsection*{5. Comprobar signos y columnas}
+Entradas no negativas: True. Sumas de columnas: [1, 1, 1].\par
+\subsubsection*{6. Conclusión (b)}
+Sí cumple el criterio.\par
+\subsubsection*{7. Inciso (c): datos}
+\par
+\[\begin{bmatrix}11/20 & 33/100 \\ 9/20 & 67/100\end{bmatrix}\]
+\subsubsection*{8. Comprobar signos y columnas}
+Entradas no negativas: True. Sumas de columnas: [1, 1].\par
+\subsubsection*{9. Conclusión (c)}
+Sí cumple el criterio.\par
+\subsubsection*{10. Inciso (d): datos}
+\par
+\[\begin{bmatrix}3/10 & 2/5 & 1/5 \\ 1/5 & 0 & 4/5 \\ 1/10 & 3/10 & 3/5\end{bmatrix}\]
+\subsubsection*{11. Comprobar signos y columnas}
+Entradas no negativas: True. Sumas de columnas: [3/5, 7/10, 8/5].\par
+\subsubsection*{12. Conclusión (d)}
+No cumple: no todas las columnas suman 1.\par
+\textbf{Respuesta:} a: no; b: sí; c: sí; d: no.\par
+\clearpage\subsection{2 · Vectores de probabilidad}
+\textbf{Enunciado.} Determine cuáles de los vectores (a)–(d) son vectores de probabilidad: entradas no negativas y suma 1.\par
+\subsubsection*{1. Inciso (a)}
+Componentes no negativas. Suma = 1/2 + 1/3 + 2/3 = 3/2. No es vector de probabilidad.\par
+\[\begin{bmatrix}1/2 \\ 1/3 \\ 2/3\end{bmatrix}\]
+\subsubsection*{2. Inciso (b)}
+Componentes no negativas. Suma = 0 + 1 + 0 = 1. Sí es vector de probabilidad.\par
+\[\begin{bmatrix}0 \\ 1 \\ 0\end{bmatrix}\]
+\subsubsection*{3. Inciso (c)}
+Componentes no negativas. Suma = 1/4 + 1/6 + 1/3 + 1/4 = 1. Sí es vector de probabilidad.\par
+\[\begin{bmatrix}1/4 \\ 1/6 \\ 1/3 \\ 1/4\end{bmatrix}\]
+\subsubsection*{4. Inciso (d)}
+Componentes no negativas. Suma = 1/5 + 2/5 + 1/10 + 1/5 = 9/10. No es vector de probabilidad.\par
+\[\begin{bmatrix}1/5 \\ 2/5 \\ 1/10 \\ 1/5\end{bmatrix}\]
+\textbf{Respuesta:} a: no; b: sí; c: sí; d: no.\par
+\clearpage\subsection{3 · Completar una matriz de Markov}
+\textbf{Enunciado.} Complete las casillas vacías de la matriz del ejercicio 3. Puede haber más de una solución.\par
+\subsubsection*{1. Condiciones}
+Cada columna debe sumar 1 y todas las entradas deben ser no negativas.\par
+\subsubsection*{2. Familia de soluciones}
+Primera columna: a₁₁=α y a₃₁=7/10−α, con 0≤α≤7/10. Además a₂₂=2/5 y a₃₃=1/5.\par
+\subsubsection*{3. Una elección válida}
+La matriz siguiente es una solución; no es la única.\par
+\[\begin{bmatrix}7/20 & 2/5 & 3/10 \\ 3/10 & 2/5 & 1/2 \\ 7/20 & 1/5 & 1/5\end{bmatrix}\]
+\subsubsection*{4. Verificación}
+Sumas de columnas: [1, 1, 1].\par
+\textbf{Respuesta:} Primera columna: a₁₁=α y a₃₁=7/10−α, con 0≤α≤7/10. Además a₂₂=2/5 y a₃₃=1/5.\par
+\clearpage\subsection{4 · Completar una matriz de Markov}
+\textbf{Enunciado.} Complete las casillas vacías de la matriz del ejercicio 4. Puede haber más de una solución.\par
+\subsubsection*{1. Condiciones}
+Cada columna debe sumar 1 y todas las entradas deben ser no negativas.\par
+\subsubsection*{2. Familia de soluciones}
+a₃₁=1/2, a₃₃=1/5; en la columna 2, a₂₂=β y a₃₂=9/10−β, con 0≤β≤9/10.\par
+\subsubsection*{3. Una elección válida}
+La matriz siguiente es una solución; no es la única.\par
+\[\begin{bmatrix}1/5 & 1/10 & 3/10 \\ 3/10 & 2/5 & 1/2 \\ 1/2 & 1/2 & 1/5\end{bmatrix}\]
+\subsubsection*{4. Verificación}
+Sumas de columnas: [1, 1, 1].\par
+\textbf{Respuesta:} a₃₁=1/2, a₃₃=1/5; en la columna 2, a₂₂=β y a₃₂=9/10−β, con 0≤β≤9/10.\par
+\clearpage\subsection{5 · Evolución de dos estados}
+\textbf{Enunciado.} Para T=[[0.7,0.4],[0.3,0.6]] y x(0)=(1,0)ᵀ: (a) calcule x(1), x(2), x(3) con tres decimales; (b) pruebe regularidad y halle el estado estacionario.\par
+\subsubsection*{1. Datos de la transición}
+tᵢⱼ es la probabilidad de llegar al estado i desde el estado j. Los vectores se multiplican por la derecha.\par
+\[\begin{bmatrix}7/10 & 2/5 \\ 3/10 & 3/5\end{bmatrix}\]
+\subsubsection*{2. Estado inicial}
+Se conserva toda la precisión en los cálculos; los decimales mostrados son aproximaciones.\par
+\[\begin{bmatrix}1 \\ 0\end{bmatrix}\]
+\subsubsection*{3. Periodo 1: calcular T·x(0)}
+Cada coordenada se obtiene multiplicando una fila de T por la columna del estado anterior.\par
+\subsubsection*{4. Coordenada 1 del periodo 1}
+(7/10)(1) + (2/5)(0) = 7/10 ≈ 0.700.\par
+\subsubsection*{5. Coordenada 2 del periodo 1}
+(3/10)(1) + (3/5)(0) = 3/10 ≈ 0.300.\par
+\subsubsection*{6. Vector x(1)}
+La suma de componentes es 1.\par
+\[\begin{bmatrix}7/10 \\ 3/10\end{bmatrix}\]
+\subsubsection*{7. Periodo 2: calcular T·x(1)}
+Cada coordenada se obtiene multiplicando una fila de T por la columna del estado anterior.\par
+\subsubsection*{8. Coordenada 1 del periodo 2}
+(7/10)(7/10) + (2/5)(3/10) = 61/100 ≈ 0.610.\par
+\subsubsection*{9. Coordenada 2 del periodo 2}
+(3/10)(7/10) + (3/5)(3/10) = 39/100 ≈ 0.390.\par
+\subsubsection*{10. Vector x(2)}
+La suma de componentes es 1.\par
+\[\begin{bmatrix}61/100 \\ 39/100\end{bmatrix}\]
+\subsubsection*{11. Periodo 3: calcular T·x(2)}
+Cada coordenada se obtiene multiplicando una fila de T por la columna del estado anterior.\par
+\subsubsection*{12. Coordenada 1 del periodo 3}
+(7/10)(61/100) + (2/5)(39/100) = 583/1000 ≈ 0.583.\par
+\subsubsection*{13. Coordenada 2 del periodo 3}
+(3/10)(61/100) + (3/5)(39/100) = 417/1000 ≈ 0.417.\par
+\subsubsection*{14. Vector x(3)}
+La suma de componentes es 1.\par
+\[\begin{bmatrix}583/1000 \\ 417/1000\end{bmatrix}\]
+\subsubsection*{15. Regularidad}
+T\textasciicircum{}1 tiene todas sus entradas positivas; por tanto T es regular.\par
+\[\begin{bmatrix}7/10 & 2/5 \\ 3/10 & 3/5\end{bmatrix}\]
+\subsubsection*{16. Resolver (I−T)u=0 con suma(u)=1}
+Se escribe la matriz aumentada. Cada operación modifica toda la fila, incluido el término independiente.\par
+\[\begin{bmatrix}3/10 & -2/5 & 0 \\ -3/10 & 2/5 & 0 \\ 1 & 1 & 1\end{bmatrix}\]
+\subsubsection*{17. F1 ← F1 / (3/10)}
+Se divide cada entrada de la fila por el pivote para convertirlo en 1.\par
+\[\begin{bmatrix}1 & -4/3 & 0 \\ -3/10 & 2/5 & 0 \\ 1 & 1 & 1\end{bmatrix}\]
+\subsubsection*{18. F2 ← F2 − (-3/10)F1}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & -4/3 & 0 \\ 0 & 0 & 0 \\ 1 & 1 & 1\end{bmatrix}\]
+\subsubsection*{19. F3 ← F3 − (1)F1}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & -4/3 & 0 \\ 0 & 0 & 0 \\ 0 & 7/3 & 1\end{bmatrix}\]
+\subsubsection*{20. Intercambiar F3 y F2}
+Cambiar el orden de las ecuaciones conserva el conjunto de soluciones.\par
+\[\begin{bmatrix}1 & -4/3 & 0 \\ 0 & 7/3 & 1 \\ 0 & 0 & 0\end{bmatrix}\]
+\subsubsection*{21. F2 ← F2 / (7/3)}
+Se divide cada entrada de la fila por el pivote para convertirlo en 1.\par
+\[\begin{bmatrix}1 & -4/3 & 0 \\ 0 & 1 & 3/7 \\ 0 & 0 & 0\end{bmatrix}\]
+\subsubsection*{22. F1 ← F1 − (-4/3)F2}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & 0 & 4/7 \\ 0 & 1 & 3/7 \\ 0 & 0 & 0\end{bmatrix}\]
+\subsubsection*{23. Estado estacionario}
+T·u=u y suma(u)=1.\par
+\[\begin{bmatrix}4/7 \\ 3/7\end{bmatrix}\]
+\textbf{Respuesta:} x(1)=[7/10, 3/10] ≈ [0.7, 0.3]; x(2)=[61/100, 39/100] ≈ [0.61, 0.39]; x(3)=[583/1000, 417/1000] ≈ [0.583, 0.417]; u=[4/7, 3/7].\par
+\clearpage\subsection{6 · Evolución de tres estados}
+\textbf{Enunciado.} Para la matriz del ejercicio y x(0)=(0,1,0)ᵀ: (a) calcule los tres primeros estados con tres decimales; (b) pruebe regularidad y halle el estado estacionario.\par
+\subsubsection*{1. Datos de la transición}
+tᵢⱼ es la probabilidad de llegar al estado i desde el estado j. Los vectores se multiplican por la derecha.\par
+\[\begin{bmatrix}0 & 1/5 & 0 \\ 0 & 3/10 & 3/10 \\ 1 & 1/2 & 7/10\end{bmatrix}\]
+\subsubsection*{2. Estado inicial}
+Se conserva toda la precisión en los cálculos; los decimales mostrados son aproximaciones.\par
+\[\begin{bmatrix}0 \\ 1 \\ 0\end{bmatrix}\]
+\subsubsection*{3. Periodo 1: calcular T·x(0)}
+Cada coordenada se obtiene multiplicando una fila de T por la columna del estado anterior.\par
+\subsubsection*{4. Coordenada 1 del periodo 1}
+(0)(0) + (1/5)(1) + (0)(0) = 1/5 ≈ 0.200.\par
+\subsubsection*{5. Coordenada 2 del periodo 1}
+(0)(0) + (3/10)(1) + (3/10)(0) = 3/10 ≈ 0.300.\par
+\subsubsection*{6. Coordenada 3 del periodo 1}
+(1)(0) + (1/2)(1) + (7/10)(0) = 1/2 ≈ 0.500.\par
+\subsubsection*{7. Vector x(1)}
+La suma de componentes es 1.\par
+\[\begin{bmatrix}1/5 \\ 3/10 \\ 1/2\end{bmatrix}\]
+\subsubsection*{8. Periodo 2: calcular T·x(1)}
+Cada coordenada se obtiene multiplicando una fila de T por la columna del estado anterior.\par
+\subsubsection*{9. Coordenada 1 del periodo 2}
+(0)(1/5) + (1/5)(3/10) + (0)(1/2) = 3/50 ≈ 0.060.\par
+\subsubsection*{10. Coordenada 2 del periodo 2}
+(0)(1/5) + (3/10)(3/10) + (3/10)(1/2) = 6/25 ≈ 0.240.\par
+\subsubsection*{11. Coordenada 3 del periodo 2}
+(1)(1/5) + (1/2)(3/10) + (7/10)(1/2) = 7/10 ≈ 0.700.\par
+\subsubsection*{12. Vector x(2)}
+La suma de componentes es 1.\par
+\[\begin{bmatrix}3/50 \\ 6/25 \\ 7/10\end{bmatrix}\]
+\subsubsection*{13. Periodo 3: calcular T·x(2)}
+Cada coordenada se obtiene multiplicando una fila de T por la columna del estado anterior.\par
+\subsubsection*{14. Coordenada 1 del periodo 3}
+(0)(3/50) + (1/5)(6/25) + (0)(7/10) = 6/125 ≈ 0.048.\par
+\subsubsection*{15. Coordenada 2 del periodo 3}
+(0)(3/50) + (3/10)(6/25) + (3/10)(7/10) = 141/500 ≈ 0.282.\par
+\subsubsection*{16. Coordenada 3 del periodo 3}
+(1)(3/50) + (1/2)(6/25) + (7/10)(7/10) = 67/100 ≈ 0.670.\par
+\subsubsection*{17. Vector x(3)}
+La suma de componentes es 1.\par
+\[\begin{bmatrix}6/125 \\ 141/500 \\ 67/100\end{bmatrix}\]
+\subsubsection*{18. Regularidad}
+T\textasciicircum{}3 tiene todas sus entradas positivas; por tanto T es regular.\par
+\[\begin{bmatrix}3/50 & 6/125 & 3/50 \\ 3/10 & 141/500 & 141/500 \\ 16/25 & 67/100 & 329/500\end{bmatrix}\]
+\subsubsection*{19. Resolver (I−T)u=0 con suma(u)=1}
+Se escribe la matriz aumentada. Cada operación modifica toda la fila, incluido el término independiente.\par
+\[\begin{bmatrix}1 & -1/5 & 0 & 0 \\ 0 & 7/10 & -3/10 & 0 \\ -1 & -1/2 & 3/10 & 0 \\ 1 & 1 & 1 & 1\end{bmatrix}\]
+\subsubsection*{20. F3 ← F3 − (-1)F1}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & -1/5 & 0 & 0 \\ 0 & 7/10 & -3/10 & 0 \\ 0 & -7/10 & 3/10 & 0 \\ 1 & 1 & 1 & 1\end{bmatrix}\]
+\subsubsection*{21. F4 ← F4 − (1)F1}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & -1/5 & 0 & 0 \\ 0 & 7/10 & -3/10 & 0 \\ 0 & -7/10 & 3/10 & 0 \\ 0 & 6/5 & 1 & 1\end{bmatrix}\]
+\subsubsection*{22. F2 ← F2 / (7/10)}
+Se divide cada entrada de la fila por el pivote para convertirlo en 1.\par
+\[\begin{bmatrix}1 & -1/5 & 0 & 0 \\ 0 & 1 & -3/7 & 0 \\ 0 & -7/10 & 3/10 & 0 \\ 0 & 6/5 & 1 & 1\end{bmatrix}\]
+\subsubsection*{23. F1 ← F1 − (-1/5)F2}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & 0 & -3/35 & 0 \\ 0 & 1 & -3/7 & 0 \\ 0 & -7/10 & 3/10 & 0 \\ 0 & 6/5 & 1 & 1\end{bmatrix}\]
+\subsubsection*{24. F3 ← F3 − (-7/10)F2}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & 0 & -3/35 & 0 \\ 0 & 1 & -3/7 & 0 \\ 0 & 0 & 0 & 0 \\ 0 & 6/5 & 1 & 1\end{bmatrix}\]
+\subsubsection*{25. F4 ← F4 − (6/5)F2}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & 0 & -3/35 & 0 \\ 0 & 1 & -3/7 & 0 \\ 0 & 0 & 0 & 0 \\ 0 & 0 & 53/35 & 1\end{bmatrix}\]
+\subsubsection*{26. Intercambiar F4 y F3}
+Cambiar el orden de las ecuaciones conserva el conjunto de soluciones.\par
+\[\begin{bmatrix}1 & 0 & -3/35 & 0 \\ 0 & 1 & -3/7 & 0 \\ 0 & 0 & 53/35 & 1 \\ 0 & 0 & 0 & 0\end{bmatrix}\]
+\subsubsection*{27. F3 ← F3 / (53/35)}
+Se divide cada entrada de la fila por el pivote para convertirlo en 1.\par
+\[\begin{bmatrix}1 & 0 & -3/35 & 0 \\ 0 & 1 & -3/7 & 0 \\ 0 & 0 & 1 & 35/53 \\ 0 & 0 & 0 & 0\end{bmatrix}\]
+\subsubsection*{28. F1 ← F1 − (-3/35)F3}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & 0 & 0 & 3/53 \\ 0 & 1 & -3/7 & 0 \\ 0 & 0 & 1 & 35/53 \\ 0 & 0 & 0 & 0\end{bmatrix}\]
+\subsubsection*{29. F2 ← F2 − (-3/7)F3}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & 0 & 0 & 3/53 \\ 0 & 1 & 0 & 15/53 \\ 0 & 0 & 1 & 35/53 \\ 0 & 0 & 0 & 0\end{bmatrix}\]
+\subsubsection*{30. Estado estacionario}
+T·u=u y suma(u)=1.\par
+\[\begin{bmatrix}3/53 \\ 15/53 \\ 35/53\end{bmatrix}\]
+\textbf{Respuesta:} x(1)=[1/5, 3/10, 1/2] ≈ [0.2, 0.3, 0.5]; x(2)=[3/50, 6/25, 7/10] ≈ [0.06, 0.24, 0.7]; x(3)=[6/125, 141/500, 67/100] ≈ [0.048, 0.282, 0.67]; u=[3/53, 15/53, 35/53].\par
+\clearpage\subsection{7 · Regularidad de transiciones}
+\textbf{Enunciado.} Determine cuáles de las cuatro matrices del ejercicio 7 son regulares.\par
+\subsubsection*{1. Inciso (a)}
+\par
+\[\begin{bmatrix}0 & 1/2 \\ 1 & 1/2\end{bmatrix}\]
+\subsubsection*{2. Potencia positiva}
+T\textasciicircum{}2 tiene todas las entradas >0: sí es regular.\par
+\[\begin{bmatrix}1/2 & 1/4 \\ 1/2 & 3/4\end{bmatrix}\]
+\subsubsection*{3. Inciso (b)}
+\par
+\[\begin{bmatrix}1/2 & 0 & 0 \\ 0 & 1 & 1/2 \\ 1/2 & 0 & 1/2\end{bmatrix}\]
+\subsubsection*{4. Cero persistente}
+No es regular. En (b), el estado 2 es absorbente y (Tⁿ)₁₂=0. En (c), el estado 1 es absorbente y (Tⁿ)₂₁=0. Estos ceros permanecen para todo n≥1.\par
+\subsubsection*{5. Inciso (c)}
+\par
+\[\begin{bmatrix}1 & 1/3 & 0 \\ 0 & 1/3 & 1 \\ 0 & 1/3 & 0\end{bmatrix}\]
+\subsubsection*{6. Cero persistente}
+No es regular. En (b), el estado 2 es absorbente y (Tⁿ)₁₂=0. En (c), el estado 1 es absorbente y (Tⁿ)₂₁=0. Estos ceros permanecen para todo n≥1.\par
+\subsubsection*{7. Inciso (d)}
+\par
+\[\begin{bmatrix}1/4 & 3/5 & 1/2 \\ 1/2 & 0 & 0 \\ 1/4 & 2/5 & 1/2\end{bmatrix}\]
+\subsubsection*{8. Potencia positiva}
+T\textasciicircum{}2 tiene todas las entradas >0: sí es regular.\par
+\[\begin{bmatrix}39/80 & 7/20 & 3/8 \\ 1/8 & 3/10 & 1/4 \\ 31/80 & 7/20 & 3/8\end{bmatrix}\]
+\textbf{Respuesta:} a: regular; b: no regular; c: no regular; d: regular.\par
+\clearpage\subsection{8 · Existencia de equilibrio}
+\textbf{Enunciado.} Demuestre que cada matriz de transición del ejercicio 8 alcanza un estado de equilibrio.\par
+\subsubsection*{1. Inciso (a)}
+T\textasciicircum{}2>0; es regular y sus estados convergen al único vector estacionario.\par
+\[\begin{bmatrix}3/4 & 1/2 \\ 1/4 & 1/2\end{bmatrix}\]
+\subsubsection*{2. Calcular u en el inciso (a)}
+Se escribe la matriz aumentada. Cada operación modifica toda la fila, incluido el término independiente.\par
+\[\begin{bmatrix}1/2 & -1 & 0 \\ -1/2 & 1 & 0 \\ 1 & 1 & 1\end{bmatrix}\]
+\subsubsection*{3. F1 ← F1 / (1/2)}
+Se divide cada entrada de la fila por el pivote para convertirlo en 1.\par
+\[\begin{bmatrix}1 & -2 & 0 \\ -1/2 & 1 & 0 \\ 1 & 1 & 1\end{bmatrix}\]
+\subsubsection*{4. F2 ← F2 − (-1/2)F1}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & -2 & 0 \\ 0 & 0 & 0 \\ 1 & 1 & 1\end{bmatrix}\]
+\subsubsection*{5. F3 ← F3 − (1)F1}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & -2 & 0 \\ 0 & 0 & 0 \\ 0 & 3 & 1\end{bmatrix}\]
+\subsubsection*{6. Intercambiar F3 y F2}
+Cambiar el orden de las ecuaciones conserva el conjunto de soluciones.\par
+\[\begin{bmatrix}1 & -2 & 0 \\ 0 & 3 & 1 \\ 0 & 0 & 0\end{bmatrix}\]
+\subsubsection*{7. F2 ← F2 / (3)}
+Se divide cada entrada de la fila por el pivote para convertirlo en 1.\par
+\[\begin{bmatrix}1 & -2 & 0 \\ 0 & 1 & 1/3 \\ 0 & 0 & 0\end{bmatrix}\]
+\subsubsection*{8. F1 ← F1 − (-2)F2}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & 0 & 2/3 \\ 0 & 1 & 1/3 \\ 0 & 0 & 0\end{bmatrix}\]
+\subsubsection*{9. Límite}
+T·u=u; suma(u)=1.\par
+\[\begin{bmatrix}2/3 \\ 1/3\end{bmatrix}\]
+\subsubsection*{10. Inciso (b)}
+T\textasciicircum{}1>0; es regular y sus estados convergen al único vector estacionario.\par
+\[\begin{bmatrix}2/5 & 1/5 \\ 3/5 & 4/5\end{bmatrix}\]
+\subsubsection*{11. Calcular u en el inciso (b)}
+Se escribe la matriz aumentada. Cada operación modifica toda la fila, incluido el término independiente.\par
+\[\begin{bmatrix}3/5 & -1/5 & 0 \\ -3/5 & 1/5 & 0 \\ 1 & 1 & 1\end{bmatrix}\]
+\subsubsection*{12. F1 ← F1 / (3/5)}
+Se divide cada entrada de la fila por el pivote para convertirlo en 1.\par
+\[\begin{bmatrix}1 & -1/3 & 0 \\ -3/5 & 1/5 & 0 \\ 1 & 1 & 1\end{bmatrix}\]
+\subsubsection*{13. F2 ← F2 − (-3/5)F1}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & -1/3 & 0 \\ 0 & 0 & 0 \\ 1 & 1 & 1\end{bmatrix}\]
+\subsubsection*{14. F3 ← F3 − (1)F1}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & -1/3 & 0 \\ 0 & 0 & 0 \\ 0 & 4/3 & 1\end{bmatrix}\]
+\subsubsection*{15. Intercambiar F3 y F2}
+Cambiar el orden de las ecuaciones conserva el conjunto de soluciones.\par
+\[\begin{bmatrix}1 & -1/3 & 0 \\ 0 & 4/3 & 1 \\ 0 & 0 & 0\end{bmatrix}\]
+\subsubsection*{16. F2 ← F2 / (4/3)}
+Se divide cada entrada de la fila por el pivote para convertirlo en 1.\par
+\[\begin{bmatrix}1 & -1/3 & 0 \\ 0 & 1 & 3/4 \\ 0 & 0 & 0\end{bmatrix}\]
+\subsubsection*{17. F1 ← F1 − (-1/3)F2}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & 0 & 1/4 \\ 0 & 1 & 3/4 \\ 0 & 0 & 0\end{bmatrix}\]
+\subsubsection*{18. Límite}
+T·u=u; suma(u)=1.\par
+\[\begin{bmatrix}1/4 \\ 3/4\end{bmatrix}\]
+\subsubsection*{19. Inciso (c)}
+T\textasciicircum{}2>0; es regular y sus estados convergen al único vector estacionario.\par
+\[\begin{bmatrix}11/18 & 1/3 & 13/24 \\ 7/36 & 1/3 & 11/48 \\ 7/36 & 1/3 & 11/48\end{bmatrix}\]
+\subsubsection*{20. Calcular u en el inciso (c)}
+Se escribe la matriz aumentada. Cada operación modifica toda la fila, incluido el término independiente.\par
+\[\begin{bmatrix}2/3 & -1 & -1/2 & 0 \\ -1/3 & 1 & -1/4 & 0 \\ -1/3 & 0 & 3/4 & 0 \\ 1 & 1 & 1 & 1\end{bmatrix}\]
+\subsubsection*{21. F1 ← F1 / (2/3)}
+Se divide cada entrada de la fila por el pivote para convertirlo en 1.\par
+\[\begin{bmatrix}1 & -3/2 & -3/4 & 0 \\ -1/3 & 1 & -1/4 & 0 \\ -1/3 & 0 & 3/4 & 0 \\ 1 & 1 & 1 & 1\end{bmatrix}\]
+\subsubsection*{22. F2 ← F2 − (-1/3)F1}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & -3/2 & -3/4 & 0 \\ 0 & 1/2 & -1/2 & 0 \\ -1/3 & 0 & 3/4 & 0 \\ 1 & 1 & 1 & 1\end{bmatrix}\]
+\subsubsection*{23. F3 ← F3 − (-1/3)F1}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & -3/2 & -3/4 & 0 \\ 0 & 1/2 & -1/2 & 0 \\ 0 & -1/2 & 1/2 & 0 \\ 1 & 1 & 1 & 1\end{bmatrix}\]
+\subsubsection*{24. F4 ← F4 − (1)F1}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & -3/2 & -3/4 & 0 \\ 0 & 1/2 & -1/2 & 0 \\ 0 & -1/2 & 1/2 & 0 \\ 0 & 5/2 & 7/4 & 1\end{bmatrix}\]
+\subsubsection*{25. F2 ← F2 / (1/2)}
+Se divide cada entrada de la fila por el pivote para convertirlo en 1.\par
+\[\begin{bmatrix}1 & -3/2 & -3/4 & 0 \\ 0 & 1 & -1 & 0 \\ 0 & -1/2 & 1/2 & 0 \\ 0 & 5/2 & 7/4 & 1\end{bmatrix}\]
+\subsubsection*{26. F1 ← F1 − (-3/2)F2}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & 0 & -9/4 & 0 \\ 0 & 1 & -1 & 0 \\ 0 & -1/2 & 1/2 & 0 \\ 0 & 5/2 & 7/4 & 1\end{bmatrix}\]
+\subsubsection*{27. F3 ← F3 − (-1/2)F2}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & 0 & -9/4 & 0 \\ 0 & 1 & -1 & 0 \\ 0 & 0 & 0 & 0 \\ 0 & 5/2 & 7/4 & 1\end{bmatrix}\]
+\subsubsection*{28. F4 ← F4 − (5/2)F2}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & 0 & -9/4 & 0 \\ 0 & 1 & -1 & 0 \\ 0 & 0 & 0 & 0 \\ 0 & 0 & 17/4 & 1\end{bmatrix}\]
+\subsubsection*{29. Intercambiar F4 y F3}
+Cambiar el orden de las ecuaciones conserva el conjunto de soluciones.\par
+\[\begin{bmatrix}1 & 0 & -9/4 & 0 \\ 0 & 1 & -1 & 0 \\ 0 & 0 & 17/4 & 1 \\ 0 & 0 & 0 & 0\end{bmatrix}\]
+\subsubsection*{30. F3 ← F3 / (17/4)}
+Se divide cada entrada de la fila por el pivote para convertirlo en 1.\par
+\[\begin{bmatrix}1 & 0 & -9/4 & 0 \\ 0 & 1 & -1 & 0 \\ 0 & 0 & 1 & 4/17 \\ 0 & 0 & 0 & 0\end{bmatrix}\]
+\subsubsection*{31. F1 ← F1 − (-9/4)F3}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & 0 & 0 & 9/17 \\ 0 & 1 & -1 & 0 \\ 0 & 0 & 1 & 4/17 \\ 0 & 0 & 0 & 0\end{bmatrix}\]
+\subsubsection*{32. F2 ← F2 − (-1)F3}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & 0 & 0 & 9/17 \\ 0 & 1 & 0 & 4/17 \\ 0 & 0 & 1 & 4/17 \\ 0 & 0 & 0 & 0\end{bmatrix}\]
+\subsubsection*{33. Límite}
+T·u=u; suma(u)=1.\par
+\[\begin{bmatrix}9/17 \\ 4/17 \\ 4/17\end{bmatrix}\]
+\subsubsection*{34. Inciso (d)}
+T\textasciicircum{}2>0; es regular y sus estados convergen al único vector estacionario.\par
+\[\begin{bmatrix}31/100 & 27/100 & 9/25 \\ 7/50 & 9/50 & 2/25 \\ 11/20 & 11/20 & 14/25\end{bmatrix}\]
+\subsubsection*{35. Calcular u en el inciso (d)}
+Se escribe la matriz aumentada. Cada operación modifica toda la fila, incluido el término independiente.\par
+\[\begin{bmatrix}7/10 & -1/10 & -2/5 & 0 \\ -1/5 & 3/5 & 0 & 0 \\ -1/2 & -1/2 & 2/5 & 0 \\ 1 & 1 & 1 & 1\end{bmatrix}\]
+\subsubsection*{36. F1 ← F1 / (7/10)}
+Se divide cada entrada de la fila por el pivote para convertirlo en 1.\par
+\[\begin{bmatrix}1 & -1/7 & -4/7 & 0 \\ -1/5 & 3/5 & 0 & 0 \\ -1/2 & -1/2 & 2/5 & 0 \\ 1 & 1 & 1 & 1\end{bmatrix}\]
+\subsubsection*{37. F2 ← F2 − (-1/5)F1}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & -1/7 & -4/7 & 0 \\ 0 & 4/7 & -4/35 & 0 \\ -1/2 & -1/2 & 2/5 & 0 \\ 1 & 1 & 1 & 1\end{bmatrix}\]
+\subsubsection*{38. F3 ← F3 − (-1/2)F1}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & -1/7 & -4/7 & 0 \\ 0 & 4/7 & -4/35 & 0 \\ 0 & -4/7 & 4/35 & 0 \\ 1 & 1 & 1 & 1\end{bmatrix}\]
+\subsubsection*{39. F4 ← F4 − (1)F1}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & -1/7 & -4/7 & 0 \\ 0 & 4/7 & -4/35 & 0 \\ 0 & -4/7 & 4/35 & 0 \\ 0 & 8/7 & 11/7 & 1\end{bmatrix}\]
+\subsubsection*{40. F2 ← F2 / (4/7)}
+Se divide cada entrada de la fila por el pivote para convertirlo en 1.\par
+\[\begin{bmatrix}1 & -1/7 & -4/7 & 0 \\ 0 & 1 & -1/5 & 0 \\ 0 & -4/7 & 4/35 & 0 \\ 0 & 8/7 & 11/7 & 1\end{bmatrix}\]
+\subsubsection*{41. F1 ← F1 − (-1/7)F2}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & 0 & -3/5 & 0 \\ 0 & 1 & -1/5 & 0 \\ 0 & -4/7 & 4/35 & 0 \\ 0 & 8/7 & 11/7 & 1\end{bmatrix}\]
+\subsubsection*{42. F3 ← F3 − (-4/7)F2}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & 0 & -3/5 & 0 \\ 0 & 1 & -1/5 & 0 \\ 0 & 0 & 0 & 0 \\ 0 & 8/7 & 11/7 & 1\end{bmatrix}\]
+\subsubsection*{43. F4 ← F4 − (8/7)F2}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & 0 & -3/5 & 0 \\ 0 & 1 & -1/5 & 0 \\ 0 & 0 & 0 & 0 \\ 0 & 0 & 9/5 & 1\end{bmatrix}\]
+\subsubsection*{44. Intercambiar F4 y F3}
+Cambiar el orden de las ecuaciones conserva el conjunto de soluciones.\par
+\[\begin{bmatrix}1 & 0 & -3/5 & 0 \\ 0 & 1 & -1/5 & 0 \\ 0 & 0 & 9/5 & 1 \\ 0 & 0 & 0 & 0\end{bmatrix}\]
+\subsubsection*{45. F3 ← F3 / (9/5)}
+Se divide cada entrada de la fila por el pivote para convertirlo en 1.\par
+\[\begin{bmatrix}1 & 0 & -3/5 & 0 \\ 0 & 1 & -1/5 & 0 \\ 0 & 0 & 1 & 5/9 \\ 0 & 0 & 0 & 0\end{bmatrix}\]
+\subsubsection*{46. F1 ← F1 − (-3/5)F3}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & 0 & 0 & 1/3 \\ 0 & 1 & -1/5 & 0 \\ 0 & 0 & 1 & 5/9 \\ 0 & 0 & 0 & 0\end{bmatrix}\]
+\subsubsection*{47. F2 ← F2 − (-1/5)F3}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & 0 & 0 & 1/3 \\ 0 & 1 & 0 & 1/9 \\ 0 & 0 & 1 & 5/9 \\ 0 & 0 & 0 & 0\end{bmatrix}\]
+\subsubsection*{48. Límite}
+T·u=u; suma(u)=1.\par
+\[\begin{bmatrix}1/3 \\ 1/9 \\ 5/9\end{bmatrix}\]
+\textbf{Respuesta:} a: u=[2/3, 1/3]; b: u=[1/4, 3/4]; c: u=[9/17, 4/17, 4/17]; d: u=[1/3, 1/9, 5/9].\par
+\clearpage\subsection{9 · Equilibrio sin regularidad}
+\textbf{Enunciado.} Sea T=[[1/2,0],[1/2,1]]. (a) Demuestre que no es regular. (b) Demuestre que Tⁿx→(0,1)ᵀ para cualquier vector de probabilidad x.\par
+\subsubsection*{1. Inciso (a): estructura triangular}
+La entrada (1,2) de toda potencia es cero; ninguna potencia tiene todas sus entradas positivas.\par
+\subsubsection*{2. Potencia general}
+Por inducción: Tⁿ=[[2\textasciicircum{}(−n),0],[1−2\textasciicircum{}(−n),1]]. Base n=1 inmediata. Multiplicar esta expresión por T produce el mismo patrón con n+1.\par
+\subsubsection*{3. Inciso (b): aplicar al estado}
+Para x=(a,b)ᵀ, con a,b≥0 y a+b=1, Tⁿx=(2\textasciicircum{}(−n)a,(1−2\textasciicircum{}(−n))a+b)ᵀ. Como 2\textasciicircum{}(−n)→0, el límite es (0,1)ᵀ.\par
+\subsubsection*{4. Unicidad}
+Resolver Tu=u impone u₁=0; al normalizar, u₂=1. Equilibrio único no implica regularidad.\par
+\textbf{Respuesta:} No es regular. Para todo estado inicial de probabilidad el límite es (0,1)ᵀ.\par
+\clearpage\subsection{10 · Vectores estacionarios}
+\textbf{Enunciado.} Determine el vector de estado estacionario de cada matriz regular del ejercicio 10.\par
+\subsubsection*{1. Inciso (a)}
+Resolver (I−T)u=0 y suma(u)=1.\par
+\[\begin{bmatrix}1/3 & 1/2 \\ 2/3 & 1/2\end{bmatrix}\]
+\subsubsection*{2. Resolver el sistema}
+Se escribe la matriz aumentada. Cada operación modifica toda la fila, incluido el término independiente.\par
+\[\begin{bmatrix}2/3 & -1/2 & 0 \\ -2/3 & 1/2 & 0 \\ 1 & 1 & 1\end{bmatrix}\]
+\subsubsection*{3. F1 ← F1 / (2/3)}
+Se divide cada entrada de la fila por el pivote para convertirlo en 1.\par
+\[\begin{bmatrix}1 & -3/4 & 0 \\ -2/3 & 1/2 & 0 \\ 1 & 1 & 1\end{bmatrix}\]
+\subsubsection*{4. F2 ← F2 − (-2/3)F1}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & -3/4 & 0 \\ 0 & 0 & 0 \\ 1 & 1 & 1\end{bmatrix}\]
+\subsubsection*{5. F3 ← F3 − (1)F1}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & -3/4 & 0 \\ 0 & 0 & 0 \\ 0 & 7/4 & 1\end{bmatrix}\]
+\subsubsection*{6. Intercambiar F3 y F2}
+Cambiar el orden de las ecuaciones conserva el conjunto de soluciones.\par
+\[\begin{bmatrix}1 & -3/4 & 0 \\ 0 & 7/4 & 1 \\ 0 & 0 & 0\end{bmatrix}\]
+\subsubsection*{7. F2 ← F2 / (7/4)}
+Se divide cada entrada de la fila por el pivote para convertirlo en 1.\par
+\[\begin{bmatrix}1 & -3/4 & 0 \\ 0 & 1 & 4/7 \\ 0 & 0 & 0\end{bmatrix}\]
+\subsubsection*{8. F1 ← F1 − (-3/4)F2}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & 0 & 3/7 \\ 0 & 1 & 4/7 \\ 0 & 0 & 0\end{bmatrix}\]
+\subsubsection*{9. Verificar u}
+T·u−u=0 y suma(u)=1.\par
+\[\begin{bmatrix}3/7 \\ 4/7\end{bmatrix}\]
+\subsubsection*{10. Inciso (b)}
+Resolver (I−T)u=0 y suma(u)=1.\par
+\[\begin{bmatrix}3/10 & 1/10 \\ 7/10 & 9/10\end{bmatrix}\]
+\subsubsection*{11. Resolver el sistema}
+Se escribe la matriz aumentada. Cada operación modifica toda la fila, incluido el término independiente.\par
+\[\begin{bmatrix}7/10 & -1/10 & 0 \\ -7/10 & 1/10 & 0 \\ 1 & 1 & 1\end{bmatrix}\]
+\subsubsection*{12. F1 ← F1 / (7/10)}
+Se divide cada entrada de la fila por el pivote para convertirlo en 1.\par
+\[\begin{bmatrix}1 & -1/7 & 0 \\ -7/10 & 1/10 & 0 \\ 1 & 1 & 1\end{bmatrix}\]
+\subsubsection*{13. F2 ← F2 − (-7/10)F1}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & -1/7 & 0 \\ 0 & 0 & 0 \\ 1 & 1 & 1\end{bmatrix}\]
+\subsubsection*{14. F3 ← F3 − (1)F1}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & -1/7 & 0 \\ 0 & 0 & 0 \\ 0 & 8/7 & 1\end{bmatrix}\]
+\subsubsection*{15. Intercambiar F3 y F2}
+Cambiar el orden de las ecuaciones conserva el conjunto de soluciones.\par
+\[\begin{bmatrix}1 & -1/7 & 0 \\ 0 & 8/7 & 1 \\ 0 & 0 & 0\end{bmatrix}\]
+\subsubsection*{16. F2 ← F2 / (8/7)}
+Se divide cada entrada de la fila por el pivote para convertirlo en 1.\par
+\[\begin{bmatrix}1 & -1/7 & 0 \\ 0 & 1 & 7/8 \\ 0 & 0 & 0\end{bmatrix}\]
+\subsubsection*{17. F1 ← F1 − (-1/7)F2}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & 0 & 1/8 \\ 0 & 1 & 7/8 \\ 0 & 0 & 0\end{bmatrix}\]
+\subsubsection*{18. Verificar u}
+T·u−u=0 y suma(u)=1.\par
+\[\begin{bmatrix}1/8 \\ 7/8\end{bmatrix}\]
+\subsubsection*{19. Inciso (c)}
+Resolver (I−T)u=0 y suma(u)=1.\par
+\[\begin{bmatrix}1/4 & 1/2 & 1/3 \\ 0 & 1/2 & 2/3 \\ 3/4 & 0 & 0\end{bmatrix}\]
+\subsubsection*{20. Resolver el sistema}
+Se escribe la matriz aumentada. Cada operación modifica toda la fila, incluido el término independiente.\par
+\[\begin{bmatrix}3/4 & -1/2 & -1/3 & 0 \\ 0 & 1/2 & -2/3 & 0 \\ -3/4 & 0 & 1 & 0 \\ 1 & 1 & 1 & 1\end{bmatrix}\]
+\subsubsection*{21. F1 ← F1 / (3/4)}
+Se divide cada entrada de la fila por el pivote para convertirlo en 1.\par
+\[\begin{bmatrix}1 & -2/3 & -4/9 & 0 \\ 0 & 1/2 & -2/3 & 0 \\ -3/4 & 0 & 1 & 0 \\ 1 & 1 & 1 & 1\end{bmatrix}\]
+\subsubsection*{22. F3 ← F3 − (-3/4)F1}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & -2/3 & -4/9 & 0 \\ 0 & 1/2 & -2/3 & 0 \\ 0 & -1/2 & 2/3 & 0 \\ 1 & 1 & 1 & 1\end{bmatrix}\]
+\subsubsection*{23. F4 ← F4 − (1)F1}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & -2/3 & -4/9 & 0 \\ 0 & 1/2 & -2/3 & 0 \\ 0 & -1/2 & 2/3 & 0 \\ 0 & 5/3 & 13/9 & 1\end{bmatrix}\]
+\subsubsection*{24. F2 ← F2 / (1/2)}
+Se divide cada entrada de la fila por el pivote para convertirlo en 1.\par
+\[\begin{bmatrix}1 & -2/3 & -4/9 & 0 \\ 0 & 1 & -4/3 & 0 \\ 0 & -1/2 & 2/3 & 0 \\ 0 & 5/3 & 13/9 & 1\end{bmatrix}\]
+\subsubsection*{25. F1 ← F1 − (-2/3)F2}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & 0 & -4/3 & 0 \\ 0 & 1 & -4/3 & 0 \\ 0 & -1/2 & 2/3 & 0 \\ 0 & 5/3 & 13/9 & 1\end{bmatrix}\]
+\subsubsection*{26. F3 ← F3 − (-1/2)F2}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & 0 & -4/3 & 0 \\ 0 & 1 & -4/3 & 0 \\ 0 & 0 & 0 & 0 \\ 0 & 5/3 & 13/9 & 1\end{bmatrix}\]
+\subsubsection*{27. F4 ← F4 − (5/3)F2}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & 0 & -4/3 & 0 \\ 0 & 1 & -4/3 & 0 \\ 0 & 0 & 0 & 0 \\ 0 & 0 & 11/3 & 1\end{bmatrix}\]
+\subsubsection*{28. Intercambiar F4 y F3}
+Cambiar el orden de las ecuaciones conserva el conjunto de soluciones.\par
+\[\begin{bmatrix}1 & 0 & -4/3 & 0 \\ 0 & 1 & -4/3 & 0 \\ 0 & 0 & 11/3 & 1 \\ 0 & 0 & 0 & 0\end{bmatrix}\]
+\subsubsection*{29. F3 ← F3 / (11/3)}
+Se divide cada entrada de la fila por el pivote para convertirlo en 1.\par
+\[\begin{bmatrix}1 & 0 & -4/3 & 0 \\ 0 & 1 & -4/3 & 0 \\ 0 & 0 & 1 & 3/11 \\ 0 & 0 & 0 & 0\end{bmatrix}\]
+\subsubsection*{30. F1 ← F1 − (-4/3)F3}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & 0 & 0 & 4/11 \\ 0 & 1 & -4/3 & 0 \\ 0 & 0 & 1 & 3/11 \\ 0 & 0 & 0 & 0\end{bmatrix}\]
+\subsubsection*{31. F2 ← F2 − (-4/3)F3}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & 0 & 0 & 4/11 \\ 0 & 1 & 0 & 4/11 \\ 0 & 0 & 1 & 3/11 \\ 0 & 0 & 0 & 0\end{bmatrix}\]
+\subsubsection*{32. Verificar u}
+T·u−u=0 y suma(u)=1.\par
+\[\begin{bmatrix}4/11 \\ 4/11 \\ 3/11\end{bmatrix}\]
+\subsubsection*{33. Inciso (d)}
+Resolver (I−T)u=0 y suma(u)=1.\par
+\[\begin{bmatrix}2/5 & 0 & 1/10 \\ 1/5 & 1/2 & 3/10 \\ 2/5 & 1/2 & 3/5\end{bmatrix}\]
+\subsubsection*{34. Resolver el sistema}
+Se escribe la matriz aumentada. Cada operación modifica toda la fila, incluido el término independiente.\par
+\[\begin{bmatrix}3/5 & 0 & -1/10 & 0 \\ -1/5 & 1/2 & -3/10 & 0 \\ -2/5 & -1/2 & 2/5 & 0 \\ 1 & 1 & 1 & 1\end{bmatrix}\]
+\subsubsection*{35. F1 ← F1 / (3/5)}
+Se divide cada entrada de la fila por el pivote para convertirlo en 1.\par
+\[\begin{bmatrix}1 & 0 & -1/6 & 0 \\ -1/5 & 1/2 & -3/10 & 0 \\ -2/5 & -1/2 & 2/5 & 0 \\ 1 & 1 & 1 & 1\end{bmatrix}\]
+\subsubsection*{36. F2 ← F2 − (-1/5)F1}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & 0 & -1/6 & 0 \\ 0 & 1/2 & -1/3 & 0 \\ -2/5 & -1/2 & 2/5 & 0 \\ 1 & 1 & 1 & 1\end{bmatrix}\]
+\subsubsection*{37. F3 ← F3 − (-2/5)F1}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & 0 & -1/6 & 0 \\ 0 & 1/2 & -1/3 & 0 \\ 0 & -1/2 & 1/3 & 0 \\ 1 & 1 & 1 & 1\end{bmatrix}\]
+\subsubsection*{38. F4 ← F4 − (1)F1}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & 0 & -1/6 & 0 \\ 0 & 1/2 & -1/3 & 0 \\ 0 & -1/2 & 1/3 & 0 \\ 0 & 1 & 7/6 & 1\end{bmatrix}\]
+\subsubsection*{39. F2 ← F2 / (1/2)}
+Se divide cada entrada de la fila por el pivote para convertirlo en 1.\par
+\[\begin{bmatrix}1 & 0 & -1/6 & 0 \\ 0 & 1 & -2/3 & 0 \\ 0 & -1/2 & 1/3 & 0 \\ 0 & 1 & 7/6 & 1\end{bmatrix}\]
+\subsubsection*{40. F3 ← F3 − (-1/2)F2}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & 0 & -1/6 & 0 \\ 0 & 1 & -2/3 & 0 \\ 0 & 0 & 0 & 0 \\ 0 & 1 & 7/6 & 1\end{bmatrix}\]
+\subsubsection*{41. F4 ← F4 − (1)F2}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & 0 & -1/6 & 0 \\ 0 & 1 & -2/3 & 0 \\ 0 & 0 & 0 & 0 \\ 0 & 0 & 11/6 & 1\end{bmatrix}\]
+\subsubsection*{42. Intercambiar F4 y F3}
+Cambiar el orden de las ecuaciones conserva el conjunto de soluciones.\par
+\[\begin{bmatrix}1 & 0 & -1/6 & 0 \\ 0 & 1 & -2/3 & 0 \\ 0 & 0 & 11/6 & 1 \\ 0 & 0 & 0 & 0\end{bmatrix}\]
+\subsubsection*{43. F3 ← F3 / (11/6)}
+Se divide cada entrada de la fila por el pivote para convertirlo en 1.\par
+\[\begin{bmatrix}1 & 0 & -1/6 & 0 \\ 0 & 1 & -2/3 & 0 \\ 0 & 0 & 1 & 6/11 \\ 0 & 0 & 0 & 0\end{bmatrix}\]
+\subsubsection*{44. F1 ← F1 − (-1/6)F3}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & 0 & 0 & 1/11 \\ 0 & 1 & -2/3 & 0 \\ 0 & 0 & 1 & 6/11 \\ 0 & 0 & 0 & 0\end{bmatrix}\]
+\subsubsection*{45. F2 ← F2 − (-2/3)F3}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & 0 & 0 & 1/11 \\ 0 & 1 & 0 & 4/11 \\ 0 & 0 & 1 & 6/11 \\ 0 & 0 & 0 & 0\end{bmatrix}\]
+\subsubsection*{46. Verificar u}
+T·u−u=0 y suma(u)=1.\par
+\[\begin{bmatrix}1/11 \\ 4/11 \\ 6/11\end{bmatrix}\]
+\textbf{Respuesta:} a: [3/7, 4/7]; b: [1/8, 7/8]; c: [4/11, 4/11, 3/11]; d: [1/11, 4/11, 6/11].\par
+\clearpage\subsection{11 · Elección entre las puertas A y B}
+\textbf{Enunciado.} Una rata elige A o B. Inicialmente cada puerta tiene probabilidad 1/2. Después de A, repite A con probabilidad 0.3; después de B, repite B con probabilidad 0.6. (a) Construya T. (b) Halle la probabilidad de A el jueves, tres días después del lunes inicial. (c) Halle el estado estacionario.\par
+\subsubsection*{1. Datos de la transición}
+tᵢⱼ es la probabilidad de llegar al estado i desde el estado j. Los vectores se multiplican por la derecha.\par
+\[\begin{bmatrix}3/10 & 2/5 \\ 7/10 & 3/5\end{bmatrix}\]
+\subsubsection*{2. Estado inicial}
+Se conserva toda la precisión en los cálculos; los decimales mostrados son aproximaciones.\par
+\[\begin{bmatrix}1/2 \\ 1/2\end{bmatrix}\]
+\subsubsection*{3. Periodo 1: calcular T·x(0)}
+Cada coordenada se obtiene multiplicando una fila de T por la columna del estado anterior.\par
+\subsubsection*{4. Coordenada 1 del periodo 1}
+(3/10)(1/2) + (2/5)(1/2) = 7/20 ≈ 0.350.\par
+\subsubsection*{5. Coordenada 2 del periodo 1}
+(7/10)(1/2) + (3/5)(1/2) = 13/20 ≈ 0.650.\par
+\subsubsection*{6. Vector x(1)}
+La suma de componentes es 1.\par
+\[\begin{bmatrix}7/20 \\ 13/20\end{bmatrix}\]
+\subsubsection*{7. Periodo 2: calcular T·x(1)}
+Cada coordenada se obtiene multiplicando una fila de T por la columna del estado anterior.\par
+\subsubsection*{8. Coordenada 1 del periodo 2}
+(3/10)(7/20) + (2/5)(13/20) = 73/200 ≈ 0.365.\par
+\subsubsection*{9. Coordenada 2 del periodo 2}
+(7/10)(7/20) + (3/5)(13/20) = 127/200 ≈ 0.635.\par
+\subsubsection*{10. Vector x(2)}
+La suma de componentes es 1.\par
+\[\begin{bmatrix}73/200 \\ 127/200\end{bmatrix}\]
+\subsubsection*{11. Periodo 3: calcular T·x(2)}
+Cada coordenada se obtiene multiplicando una fila de T por la columna del estado anterior.\par
+\subsubsection*{12. Coordenada 1 del periodo 3}
+(3/10)(73/200) + (2/5)(127/200) = 727/2000 ≈ 0.363.\par
+\subsubsection*{13. Coordenada 2 del periodo 3}
+(7/10)(73/200) + (3/5)(127/200) = 1273/2000 ≈ 0.636.\par
+\subsubsection*{14. Vector x(3)}
+La suma de componentes es 1.\par
+\[\begin{bmatrix}727/2000 \\ 1273/2000\end{bmatrix}\]
+\subsubsection*{15. Regularidad}
+T\textasciicircum{}1 tiene todas sus entradas positivas; por tanto T es regular.\par
+\[\begin{bmatrix}3/10 & 2/5 \\ 7/10 & 3/5\end{bmatrix}\]
+\subsubsection*{16. Resolver (I−T)u=0 con suma(u)=1}
+Se escribe la matriz aumentada. Cada operación modifica toda la fila, incluido el término independiente.\par
+\[\begin{bmatrix}7/10 & -2/5 & 0 \\ -7/10 & 2/5 & 0 \\ 1 & 1 & 1\end{bmatrix}\]
+\subsubsection*{17. F1 ← F1 / (7/10)}
+Se divide cada entrada de la fila por el pivote para convertirlo en 1.\par
+\[\begin{bmatrix}1 & -4/7 & 0 \\ -7/10 & 2/5 & 0 \\ 1 & 1 & 1\end{bmatrix}\]
+\subsubsection*{18. F2 ← F2 − (-7/10)F1}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & -4/7 & 0 \\ 0 & 0 & 0 \\ 1 & 1 & 1\end{bmatrix}\]
+\subsubsection*{19. F3 ← F3 − (1)F1}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & -4/7 & 0 \\ 0 & 0 & 0 \\ 0 & 11/7 & 1\end{bmatrix}\]
+\subsubsection*{20. Intercambiar F3 y F2}
+Cambiar el orden de las ecuaciones conserva el conjunto de soluciones.\par
+\[\begin{bmatrix}1 & -4/7 & 0 \\ 0 & 11/7 & 1 \\ 0 & 0 & 0\end{bmatrix}\]
+\subsubsection*{21. F2 ← F2 / (11/7)}
+Se divide cada entrada de la fila por el pivote para convertirlo en 1.\par
+\[\begin{bmatrix}1 & -4/7 & 0 \\ 0 & 1 & 7/11 \\ 0 & 0 & 0\end{bmatrix}\]
+\subsubsection*{22. F1 ← F1 − (-4/7)F2}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & 0 & 4/11 \\ 0 & 1 & 7/11 \\ 0 & 0 & 0\end{bmatrix}\]
+\subsubsection*{23. Estado estacionario}
+T·u=u y suma(u)=1.\par
+\[\begin{bmatrix}4/11 \\ 7/11\end{bmatrix}\]
+\textbf{Respuesta:} x(1)=[7/20, 13/20] ≈ [0.35, 0.65]; x(2)=[73/200, 127/200] ≈ [0.365, 0.635]; x(3)=[727/2000, 1273/2000] ≈ [0.363, 0.636]; u=[4/11, 7/11].\par
+\clearpage\subsection{12 · Suscripciones a una revista}
+\textbf{Enunciado.} Se suscribe de nuevo el 60\% de quienes ya estaban suscritos y el 25\% de quienes no lo estaban. (a) Construya T usando estados suscrito/no suscrito. (b) Si en la carta anterior se suscribió el 40\%, ¿qué porcentaje se espera ahora?\par
+\subsubsection*{1. Inciso (a): interpretar columnas}
+Columna 1: suscrito→(0.60,0.40). Columna 2: no suscrito→(0.25,0.75).\par
+\[\begin{bmatrix}3/5 & 1/4 \\ 2/5 & 3/4\end{bmatrix}\]
+\subsubsection*{2. Inciso (b): estado anterior}
+x=(0.40,0.60)ᵀ.\par
+\[\begin{bmatrix}2/5 \\ 3/5\end{bmatrix}\]
+\subsubsection*{3. Multiplicar}
+Primera componente = 0.60·0.40+0.25·0.60=0.39. Segunda =0.40·0.40+0.75·0.60=0.61.\par
+\[\begin{bmatrix}39/100 \\ 61/100\end{bmatrix}\]
+\subsubsection*{4. Interpretación}
+Se espera que el 39\% de los destinatarios soliciten suscripción en la carta actual.\par
+\textbf{Respuesta:} T=[[0.60,0.25],[0.40,0.75]]; nueva proporción suscrita: 39\%.\par
+\clearpage\subsection{T.1 · ¿La transpuesta también es Markov?}
+\textbf{Enunciado.} ¿La transpuesta de una matriz de transición de una cadena de Markov también es matriz de transición? Explique.\par
+\subsubsection*{1. Criterio por columnas}
+T tiene entradas no negativas y columnas de suma 1. Al transponer, las columnas de Tᵀ son las filas de T.\par
+\subsubsection*{2. Contraejemplo}
+T=[[0.7,0.4],[0.3,0.6]] es Markov. En Tᵀ, las columnas suman 1.1 y 0.9; por tanto Tᵀ no es Markov.\par
+\[\begin{bmatrix}7/10 & 3/10 \\ 2/5 & 3/5\end{bmatrix}\]
+\subsubsection*{3. Condición exacta}
+Tᵀ es Markov si y sólo si también todas las filas de T suman 1. En ese caso T es doblemente estocástica.\par
+\textbf{Respuesta:} No en general. Sí exactamente cuando T es doblemente estocástica.\par
+\clearpage\subsection{ML.1 · Estados con MATLAB · ejemplo 3}
+\textbf{Enunciado.} Verifique los estados de los periodos 1 a 5 del ejemplo 3. Se usa la matriz impresa T=[[0.67,0.5],[0.33,0.5]] y x(0)=(1,0)ᵀ.\par
+\subsubsection*{1. Datos de la transición}
+tᵢⱼ es la probabilidad de llegar al estado i desde el estado j. Los vectores se multiplican por la derecha.\par
+\[\begin{bmatrix}67/100 & 1/2 \\ 33/100 & 1/2\end{bmatrix}\]
+\subsubsection*{2. Estado inicial}
+Se conserva toda la precisión en los cálculos; los decimales mostrados son aproximaciones.\par
+\[\begin{bmatrix}1 \\ 0\end{bmatrix}\]
+\subsubsection*{3. Periodo 1: calcular T·x(0)}
+Cada coordenada se obtiene multiplicando una fila de T por la columna del estado anterior.\par
+\subsubsection*{4. Coordenada 1 del periodo 1}
+(67/100)(1) + (1/2)(0) = 67/100 ≈ 0.670.\par
+\subsubsection*{5. Coordenada 2 del periodo 1}
+(33/100)(1) + (1/2)(0) = 33/100 ≈ 0.330.\par
+\subsubsection*{6. Vector x(1)}
+La suma de componentes es 1.\par
+\[\begin{bmatrix}67/100 \\ 33/100\end{bmatrix}\]
+\subsubsection*{7. Periodo 2: calcular T·x(1)}
+Cada coordenada se obtiene multiplicando una fila de T por la columna del estado anterior.\par
+\subsubsection*{8. Coordenada 1 del periodo 2}
+(67/100)(67/100) + (1/2)(33/100) = 6139/10000 ≈ 0.614.\par
+\subsubsection*{9. Coordenada 2 del periodo 2}
+(33/100)(67/100) + (1/2)(33/100) = 3861/10000 ≈ 0.386.\par
+\subsubsection*{10. Vector x(2)}
+La suma de componentes es 1.\par
+\[\begin{bmatrix}6139/10000 \\ 3861/10000\end{bmatrix}\]
+\subsubsection*{11. Periodo 3: calcular T·x(2)}
+Cada coordenada se obtiene multiplicando una fila de T por la columna del estado anterior.\par
+\subsubsection*{12. Coordenada 1 del periodo 3}
+(67/100)(6139/10000) + (1/2)(3861/10000) = 604363/1000000 ≈ 0.604.\par
+\subsubsection*{13. Coordenada 2 del periodo 3}
+(33/100)(6139/10000) + (1/2)(3861/10000) = 395637/1000000 ≈ 0.396.\par
+\subsubsection*{14. Vector x(3)}
+La suma de componentes es 1.\par
+\[\begin{bmatrix}604363/1000000 \\ 395637/1000000\end{bmatrix}\]
+\subsubsection*{15. Periodo 4: calcular T·x(3)}
+Cada coordenada se obtiene multiplicando una fila de T por la columna del estado anterior.\par
+\subsubsection*{16. Coordenada 1 del periodo 4}
+(67/100)(604363/1000000) + (1/2)(395637/1000000) = 60274171/100000000 ≈ 0.603.\par
+\subsubsection*{17. Coordenada 2 del periodo 4}
+(33/100)(604363/1000000) + (1/2)(395637/1000000) = 39725829/100000000 ≈ 0.397.\par
+\subsubsection*{18. Vector x(4)}
+La suma de componentes es 1.\par
+\[\begin{bmatrix}60274171/100000000 \\ 39725829/100000000\end{bmatrix}\]
+\subsubsection*{19. Periodo 5: calcular T·x(4)}
+Cada coordenada se obtiene multiplicando una fila de T por la columna del estado anterior.\par
+\subsubsection*{20. Coordenada 1 del periodo 5}
+(67/100)(60274171/100000000) + (1/2)(39725829/100000000) = 6024660907/10000000000 ≈ 0.602.\par
+\subsubsection*{21. Coordenada 2 del periodo 5}
+(33/100)(60274171/100000000) + (1/2)(39725829/100000000) = 3975339093/10000000000 ≈ 0.398.\par
+\subsubsection*{22. Vector x(5)}
+La suma de componentes es 1.\par
+\[\begin{bmatrix}6024660907/10000000000 \\ 3975339093/10000000000\end{bmatrix}\]
+\subsubsection*{23. Regularidad}
+T\textasciicircum{}1 tiene todas sus entradas positivas; por tanto T es regular.\par
+\[\begin{bmatrix}67/100 & 1/2 \\ 33/100 & 1/2\end{bmatrix}\]
+\subsubsection*{24. Resolver (I−T)u=0 con suma(u)=1}
+Se escribe la matriz aumentada. Cada operación modifica toda la fila, incluido el término independiente.\par
+\[\begin{bmatrix}33/100 & -1/2 & 0 \\ -33/100 & 1/2 & 0 \\ 1 & 1 & 1\end{bmatrix}\]
+\subsubsection*{25. F1 ← F1 / (33/100)}
+Se divide cada entrada de la fila por el pivote para convertirlo en 1.\par
+\[\begin{bmatrix}1 & -50/33 & 0 \\ -33/100 & 1/2 & 0 \\ 1 & 1 & 1\end{bmatrix}\]
+\subsubsection*{26. F2 ← F2 − (-33/100)F1}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & -50/33 & 0 \\ 0 & 0 & 0 \\ 1 & 1 & 1\end{bmatrix}\]
+\subsubsection*{27. F3 ← F3 − (1)F1}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & -50/33 & 0 \\ 0 & 0 & 0 \\ 0 & 83/33 & 1\end{bmatrix}\]
+\subsubsection*{28. Intercambiar F3 y F2}
+Cambiar el orden de las ecuaciones conserva el conjunto de soluciones.\par
+\[\begin{bmatrix}1 & -50/33 & 0 \\ 0 & 83/33 & 1 \\ 0 & 0 & 0\end{bmatrix}\]
+\subsubsection*{29. F2 ← F2 / (83/33)}
+Se divide cada entrada de la fila por el pivote para convertirlo en 1.\par
+\[\begin{bmatrix}1 & -50/33 & 0 \\ 0 & 1 & 33/83 \\ 0 & 0 & 0\end{bmatrix}\]
+\subsubsection*{30. F1 ← F1 − (-50/33)F2}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & 0 & 50/83 \\ 0 & 1 & 33/83 \\ 0 & 0 & 0\end{bmatrix}\]
+\subsubsection*{31. Estado estacionario}
+T·u=u y suma(u)=1.\par
+\[\begin{bmatrix}50/83 \\ 33/83\end{bmatrix}\]
+\subsubsection*{32. Precisión y redondeo del libro}
+T\textasciicircum{}k se calcula sin redondear estados intermedios. Con la matriz impresa, x(5)≈(0.602,0.398)ᵀ a tres decimales. Redondear a cada paso puede dar los números aproximados distintos que aparecen en el ejemplo. La matriz original del modelo, antes de aproximar 2/3 y 1/3, produce otra sucesión próxima.\par
+\textbf{Respuesta:} x(1)=[67/100, 33/100] ≈ [0.67, 0.33]; x(2)=[6139/10000, 3861/10000] ≈ [0.614, 0.386]; x(3)=[604363/1000000, 395637/1000000] ≈ [0.604, 0.396]; x(4)=[60274171/100000000, 39725829/100000000] ≈ [0.603, 0.397]; x(5)=[6024660907/10000000000, 3975339093/10000000000] ≈ [0.602, 0.398]; u=[50/83, 33/83].\par
+\begin{verbatim}
+T=[67/100 1/2; 33/100 1/2];
+x=[1; 0];
+for k=1:5
+ y=T^k*x; fprintf("k=%d\n",k); disp(y); assert(abs(sum(y)-1)<1e-12);
+end
+
+\end{verbatim}
+\clearpage\subsection{ML.2 · Estados con MATLAB · ejemplo 4}
+\textbf{Enunciado.} En el ejemplo 4, cambie x(0) a (0.1,0.3,0.6)ᵀ y determine x(5). La matriz del ejemplo se incluye en los datos.\par
+\subsubsection*{1. Datos de la transición}
+tᵢⱼ es la probabilidad de llegar al estado i desde el estado j. Los vectores se multiplican por la derecha.\par
+\[\begin{bmatrix}1/2 & 3/5 & 2/5 \\ 1/4 & 3/10 & 3/10 \\ 1/4 & 1/10 & 3/10\end{bmatrix}\]
+\subsubsection*{2. Estado inicial}
+Se conserva toda la precisión en los cálculos; los decimales mostrados son aproximaciones.\par
+\[\begin{bmatrix}1/10 \\ 3/10 \\ 3/5\end{bmatrix}\]
+\subsubsection*{3. Periodo 1: calcular T·x(0)}
+Cada coordenada se obtiene multiplicando una fila de T por la columna del estado anterior.\par
+\subsubsection*{4. Coordenada 1 del periodo 1}
+(1/2)(1/10) + (3/5)(3/10) + (2/5)(3/5) = 47/100 ≈ 0.470.\par
+\subsubsection*{5. Coordenada 2 del periodo 1}
+(1/4)(1/10) + (3/10)(3/10) + (3/10)(3/5) = 59/200 ≈ 0.295.\par
+\subsubsection*{6. Coordenada 3 del periodo 1}
+(1/4)(1/10) + (1/10)(3/10) + (3/10)(3/5) = 47/200 ≈ 0.235.\par
+\subsubsection*{7. Vector x(1)}
+La suma de componentes es 1.\par
+\[\begin{bmatrix}47/100 \\ 59/200 \\ 47/200\end{bmatrix}\]
+\subsubsection*{8. Periodo 2: calcular T·x(1)}
+Cada coordenada se obtiene multiplicando una fila de T por la columna del estado anterior.\par
+\subsubsection*{9. Coordenada 1 del periodo 2}
+(1/2)(47/100) + (3/5)(59/200) + (2/5)(47/200) = 253/500 ≈ 0.506.\par
+\subsubsection*{10. Coordenada 2 del periodo 2}
+(1/4)(47/100) + (3/10)(59/200) + (3/10)(47/200) = 553/2000 ≈ 0.277.\par
+\subsubsection*{11. Coordenada 3 del periodo 2}
+(1/4)(47/100) + (1/10)(59/200) + (3/10)(47/200) = 87/400 ≈ 0.217.\par
+\subsubsection*{12. Vector x(2)}
+La suma de componentes es 1.\par
+\[\begin{bmatrix}253/500 \\ 553/2000 \\ 87/400\end{bmatrix}\]
+\subsubsection*{13. Periodo 3: calcular T·x(2)}
+Cada coordenada se obtiene multiplicando una fila de T por la columna del estado anterior.\par
+\subsubsection*{14. Coordenada 1 del periodo 3}
+(1/2)(253/500) + (3/5)(553/2000) + (2/5)(87/400) = 5059/10000 ≈ 0.506.\par
+\subsubsection*{15. Coordenada 2 del periodo 3}
+(1/4)(253/500) + (3/10)(553/2000) + (3/10)(87/400) = 2747/10000 ≈ 0.275.\par
+\subsubsection*{16. Coordenada 3 del periodo 3}
+(1/4)(253/500) + (1/10)(553/2000) + (3/10)(87/400) = 1097/5000 ≈ 0.219.\par
+\subsubsection*{17. Vector x(3)}
+La suma de componentes es 1.\par
+\[\begin{bmatrix}5059/10000 \\ 2747/10000 \\ 1097/5000\end{bmatrix}\]
+\subsubsection*{18. Periodo 4: calcular T·x(3)}
+Cada coordenada se obtiene multiplicando una fila de T por la columna del estado anterior.\par
+\subsubsection*{19. Coordenada 1 del periodo 4}
+(1/2)(5059/10000) + (3/5)(2747/10000) + (2/5)(1097/5000) = 50553/100000 ≈ 0.506.\par
+\subsubsection*{20. Coordenada 2 del periodo 4}
+(1/4)(5059/10000) + (3/10)(2747/10000) + (3/10)(1097/5000) = 54941/200000 ≈ 0.275.\par
+\subsubsection*{21. Coordenada 3 del periodo 4}
+(1/4)(5059/10000) + (1/10)(2747/10000) + (3/10)(1097/5000) = 43953/200000 ≈ 0.220.\par
+\subsubsection*{22. Vector x(4)}
+La suma de componentes es 1.\par
+\[\begin{bmatrix}50553/100000 \\ 54941/200000 \\ 43953/200000\end{bmatrix}\]
+\subsubsection*{23. Periodo 5: calcular T·x(4)}
+Cada coordenada se obtiene multiplicando una fila de T por la columna del estado anterior.\par
+\subsubsection*{24. Coordenada 1 del periodo 5}
+(1/2)(50553/100000) + (3/5)(54941/200000) + (2/5)(43953/200000) = 252747/500000 ≈ 0.505.\par
+\subsubsection*{25. Coordenada 2 del periodo 5}
+(1/4)(50553/100000) + (3/10)(54941/200000) + (3/10)(43953/200000) = 549447/2000000 ≈ 0.275.\par
+\subsubsection*{26. Coordenada 3 del periodo 5}
+(1/4)(50553/100000) + (1/10)(54941/200000) + (3/10)(43953/200000) = 87913/400000 ≈ 0.220.\par
+\subsubsection*{27. Vector x(5)}
+La suma de componentes es 1.\par
+\[\begin{bmatrix}252747/500000 \\ 549447/2000000 \\ 87913/400000\end{bmatrix}\]
+\subsubsection*{28. Regularidad}
+T\textasciicircum{}1 tiene todas sus entradas positivas; por tanto T es regular.\par
+\[\begin{bmatrix}1/2 & 3/5 & 2/5 \\ 1/4 & 3/10 & 3/10 \\ 1/4 & 1/10 & 3/10\end{bmatrix}\]
+\subsubsection*{29. Resolver (I−T)u=0 con suma(u)=1}
+Se escribe la matriz aumentada. Cada operación modifica toda la fila, incluido el término independiente.\par
+\[\begin{bmatrix}1/2 & -3/5 & -2/5 & 0 \\ -1/4 & 7/10 & -3/10 & 0 \\ -1/4 & -1/10 & 7/10 & 0 \\ 1 & 1 & 1 & 1\end{bmatrix}\]
+\subsubsection*{30. F1 ← F1 / (1/2)}
+Se divide cada entrada de la fila por el pivote para convertirlo en 1.\par
+\[\begin{bmatrix}1 & -6/5 & -4/5 & 0 \\ -1/4 & 7/10 & -3/10 & 0 \\ -1/4 & -1/10 & 7/10 & 0 \\ 1 & 1 & 1 & 1\end{bmatrix}\]
+\subsubsection*{31. F2 ← F2 − (-1/4)F1}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & -6/5 & -4/5 & 0 \\ 0 & 2/5 & -1/2 & 0 \\ -1/4 & -1/10 & 7/10 & 0 \\ 1 & 1 & 1 & 1\end{bmatrix}\]
+\subsubsection*{32. F3 ← F3 − (-1/4)F1}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & -6/5 & -4/5 & 0 \\ 0 & 2/5 & -1/2 & 0 \\ 0 & -2/5 & 1/2 & 0 \\ 1 & 1 & 1 & 1\end{bmatrix}\]
+\subsubsection*{33. F4 ← F4 − (1)F1}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & -6/5 & -4/5 & 0 \\ 0 & 2/5 & -1/2 & 0 \\ 0 & -2/5 & 1/2 & 0 \\ 0 & 11/5 & 9/5 & 1\end{bmatrix}\]
+\subsubsection*{34. F2 ← F2 / (2/5)}
+Se divide cada entrada de la fila por el pivote para convertirlo en 1.\par
+\[\begin{bmatrix}1 & -6/5 & -4/5 & 0 \\ 0 & 1 & -5/4 & 0 \\ 0 & -2/5 & 1/2 & 0 \\ 0 & 11/5 & 9/5 & 1\end{bmatrix}\]
+\subsubsection*{35. F1 ← F1 − (-6/5)F2}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & 0 & -23/10 & 0 \\ 0 & 1 & -5/4 & 0 \\ 0 & -2/5 & 1/2 & 0 \\ 0 & 11/5 & 9/5 & 1\end{bmatrix}\]
+\subsubsection*{36. F3 ← F3 − (-2/5)F2}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & 0 & -23/10 & 0 \\ 0 & 1 & -5/4 & 0 \\ 0 & 0 & 0 & 0 \\ 0 & 11/5 & 9/5 & 1\end{bmatrix}\]
+\subsubsection*{37. F4 ← F4 − (11/5)F2}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & 0 & -23/10 & 0 \\ 0 & 1 & -5/4 & 0 \\ 0 & 0 & 0 & 0 \\ 0 & 0 & 91/20 & 1\end{bmatrix}\]
+\subsubsection*{38. Intercambiar F4 y F3}
+Cambiar el orden de las ecuaciones conserva el conjunto de soluciones.\par
+\[\begin{bmatrix}1 & 0 & -23/10 & 0 \\ 0 & 1 & -5/4 & 0 \\ 0 & 0 & 91/20 & 1 \\ 0 & 0 & 0 & 0\end{bmatrix}\]
+\subsubsection*{39. F3 ← F3 / (91/20)}
+Se divide cada entrada de la fila por el pivote para convertirlo en 1.\par
+\[\begin{bmatrix}1 & 0 & -23/10 & 0 \\ 0 & 1 & -5/4 & 0 \\ 0 & 0 & 1 & 20/91 \\ 0 & 0 & 0 & 0\end{bmatrix}\]
+\subsubsection*{40. F1 ← F1 − (-23/10)F3}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & 0 & 0 & 46/91 \\ 0 & 1 & -5/4 & 0 \\ 0 & 0 & 1 & 20/91 \\ 0 & 0 & 0 & 0\end{bmatrix}\]
+\subsubsection*{41. F2 ← F2 − (-5/4)F3}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & 0 & 0 & 46/91 \\ 0 & 1 & 0 & 25/91 \\ 0 & 0 & 1 & 20/91 \\ 0 & 0 & 0 & 0\end{bmatrix}\]
+\subsubsection*{42. Estado estacionario}
+T·u=u y suma(u)=1.\par
+\[\begin{bmatrix}46/91 \\ 25/91 \\ 20/91\end{bmatrix}\]
+\textbf{Respuesta:} x(1)=[47/100, 59/200, 47/200] ≈ [0.47, 0.295, 0.235]; x(2)=[253/500, 553/2000, 87/400] ≈ [0.506, 0.277, 0.217]; x(3)=[5059/10000, 2747/10000, 1097/5000] ≈ [0.506, 0.275, 0.219]; x(4)=[50553/100000, 54941/200000, 43953/200000] ≈ [0.506, 0.275, 0.22]; x(5)=[252747/500000, 549447/2000000, 87913/400000] ≈ [0.505, 0.275, 0.22]; u=[46/91, 25/91, 20/91].\par
+\begin{verbatim}
+T=[1/2 3/5 2/5; 1/4 3/10 3/10; 1/4 1/10 3/10];
+x=[1/10; 3/10; 3/5];
+for k=1:5
+ y=T^k*x; fprintf("k=%d\n",k); disp(y); assert(abs(sum(y)-1)<1e-12);
+end
+
+\end{verbatim}
+\clearpage\subsection{ML.3 · Comprobar columnas con sum}
+\textbf{Enunciado.} Explique qué hace sum en una matriz m×n y úselo para decidir cuáles de las matrices dadas son Markov.\par
+\subsubsection*{1. Acción de sum}
+sum(A), o sum(A,1), devuelve un vector fila con las sumas de las columnas. Además debe comprobarse que la matriz sea cuadrada y no tenga entradas negativas.\par
+\subsubsection*{2. Inciso (a): datos}
+\par
+\[\begin{bmatrix}2/3 & 1/3 & 1/2 \\ 1/3 & 1/3 & 1/4 \\ 0 & 1/3 & 1/4\end{bmatrix}\]
+\subsubsection*{3. Comprobar signos y columnas}
+Entradas no negativas: True. Sumas de columnas: [1, 1, 1].\par
+\subsubsection*{4. Conclusión (a)}
+Sí cumple el criterio.\par
+\subsubsection*{5. Inciso (b): datos}
+\par
+\[\begin{bmatrix}1/2 & 3/5 & 7/10 \\ 3/10 & 1/5 & 3/10 \\ 1/10 & 1/5 & 0\end{bmatrix}\]
+\subsubsection*{6. Comprobar signos y columnas}
+Entradas no negativas: True. Sumas de columnas: [9/10, 1, 1].\par
+\subsubsection*{7. Conclusión (b)}
+No cumple: no todas las columnas suman 1.\par
+\subsubsection*{8. Inciso (c): datos}
+\par
+\[\begin{bmatrix}33/50 & 1/4 & 1/8 \\ 33/100 & 1/4 & 5/8 \\ 0 & 1/2 & 1/4\end{bmatrix}\]
+\subsubsection*{9. Comprobar signos y columnas}
+Entradas no negativas: True. Sumas de columnas: [99/100, 1, 1].\par
+\subsubsection*{10. Conclusión (c)}
+No cumple: no todas las columnas suman 1.\par
+\textbf{Respuesta:} a: sí; b: no; c: no.\par
+\begin{verbatim}
+As={[2/3 1/3 1/2; 1/3 1/3 1/4; 0 1/3 1/4], [1/2 3/5 7/10; 3/10 1/5 3/10; 1/10 1/5 0], [33/50 1/4 1/8; 33/100 1/4 5/8; 0 1/2 1/4]};
+for k=1:numel(As)
+ T=As{k}; disp(sum(T,1)); disp(all(T(:)>=0) && all(abs(sum(T,1)-1)<1e-12));
+end
+
+\end{verbatim}
+\clearpage\section{Sección 2.6}
+\subsection*{Intercambio cerrado}
+A tiene columnas de suma 1 y entradas no negativas. El equilibrio de precios o ingresos satisface Ap=p. Sin una escala total, se determinan proporciones.\par
+\subsection*{No negatividad}
+p≥0 no nulo permite componentes cero. No se exige que cada componente sea estrictamente positiva; el ejercicio 3 ilustra esta diferencia.\par
+\subsection*{Modelo abierto}
+Con consumo C y demanda externa d≥0, se resuelve (I−C)x=d. Las columnas de C describen el consumo necesario por unidad del producto correspondiente.\par
+\subsection*{Productividad}
+C es productiva si I−C es invertible y su inversa es no negativa. Esto garantiza una producción x≥0 para cualquier demanda no negativa.\par
+\clearpage\subsection{1 · Matrices de intercambio}
+\textbf{Enunciado.} Determine cuáles de las matrices dadas tienen entradas no negativas y columnas de suma 1.\par
+\subsubsection*{1. Inciso (a): datos}
+\par
+\[\begin{bmatrix}1/3 & 0 & 1 \\ 2/3 & 1 & 0 \\ 1/2 & -1/2 & 0\end{bmatrix}\]
+\subsubsection*{2. Comprobar signos y columnas}
+Entradas no negativas: False. Sumas de columnas: [3/2, 1/2, 1].\par
+\subsubsection*{3. Conclusión (a)}
+No cumple: hay entradas negativas. no todas las columnas suman 1.\par
+\subsubsection*{4. Inciso (b): datos}
+\par
+\[\begin{bmatrix}1/2 & 1/3 & 3/4 \\ 1/2 & 1/3 & 1/4 \\ 0 & 1/3 & 0\end{bmatrix}\]
+\subsubsection*{5. Comprobar signos y columnas}
+Entradas no negativas: True. Sumas de columnas: [1, 1, 1].\par
+\subsubsection*{6. Conclusión (b)}
+Sí cumple el criterio.\par
+\subsubsection*{7. Inciso (c): datos}
+\par
+\[\begin{bmatrix}1/3 & -2/3 & 1/2 \\ 2/3 & 2/3 & 1/2 \\ 0 & 1 & 0\end{bmatrix}\]
+\subsubsection*{8. Comprobar signos y columnas}
+Entradas no negativas: False. Sumas de columnas: [1, 1, 1].\par
+\subsubsection*{9. Conclusión (c)}
+No cumple: hay entradas negativas. la matriz no es cuadrada.\par
+\subsubsection*{10. Inciso (d): datos}
+\par
+\[\begin{bmatrix}1 & 1/4 & 5/6 \\ 0 & 1/4 & 1/6 \\ 0 & 1/2 & 0\end{bmatrix}\]
+\subsubsection*{11. Comprobar signos y columnas}
+Entradas no negativas: True. Sumas de columnas: [1, 1, 1].\par
+\subsubsection*{12. Conclusión (d)}
+Sí cumple el criterio.\par
+\textbf{Respuesta:} a: no; b: sí; c: no; d: sí.\par
+\clearpage\subsection{2 · Precios relativos}
+\textbf{Enunciado.} Determine p≥0, no nulo, que satisfaga (I−A)p=0 para la matriz dada.\par
+\subsubsection*{1. Ecuación de equilibrio}
+Ap=p equivale a (I−A)p=0. Se agrega p₁+p₂+p₃=1 sólo para escoger una escala.\par
+\[\begin{bmatrix}1/3 & 2/3 & 0 \\ 1/3 & 0 & 1/4 \\ 1/3 & 1/3 & 3/4\end{bmatrix}\]
+\subsubsection*{2. Resolver el sistema}
+Se escribe la matriz aumentada. Cada operación modifica toda la fila, incluido el término independiente.\par
+\[\begin{bmatrix}2/3 & -2/3 & 0 & 0 \\ -1/3 & 1 & -1/4 & 0 \\ -1/3 & -1/3 & 1/4 & 0 \\ 1 & 1 & 1 & 1\end{bmatrix}\]
+\subsubsection*{3. F1 ← F1 / (2/3)}
+Se divide cada entrada de la fila por el pivote para convertirlo en 1.\par
+\[\begin{bmatrix}1 & -1 & 0 & 0 \\ -1/3 & 1 & -1/4 & 0 \\ -1/3 & -1/3 & 1/4 & 0 \\ 1 & 1 & 1 & 1\end{bmatrix}\]
+\subsubsection*{4. F2 ← F2 − (-1/3)F1}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & -1 & 0 & 0 \\ 0 & 2/3 & -1/4 & 0 \\ -1/3 & -1/3 & 1/4 & 0 \\ 1 & 1 & 1 & 1\end{bmatrix}\]
+\subsubsection*{5. F3 ← F3 − (-1/3)F1}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & -1 & 0 & 0 \\ 0 & 2/3 & -1/4 & 0 \\ 0 & -2/3 & 1/4 & 0 \\ 1 & 1 & 1 & 1\end{bmatrix}\]
+\subsubsection*{6. F4 ← F4 − (1)F1}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & -1 & 0 & 0 \\ 0 & 2/3 & -1/4 & 0 \\ 0 & -2/3 & 1/4 & 0 \\ 0 & 2 & 1 & 1\end{bmatrix}\]
+\subsubsection*{7. F2 ← F2 / (2/3)}
+Se divide cada entrada de la fila por el pivote para convertirlo en 1.\par
+\[\begin{bmatrix}1 & -1 & 0 & 0 \\ 0 & 1 & -3/8 & 0 \\ 0 & -2/3 & 1/4 & 0 \\ 0 & 2 & 1 & 1\end{bmatrix}\]
+\subsubsection*{8. F1 ← F1 − (-1)F2}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & 0 & -3/8 & 0 \\ 0 & 1 & -3/8 & 0 \\ 0 & -2/3 & 1/4 & 0 \\ 0 & 2 & 1 & 1\end{bmatrix}\]
+\subsubsection*{9. F3 ← F3 − (-2/3)F2}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & 0 & -3/8 & 0 \\ 0 & 1 & -3/8 & 0 \\ 0 & 0 & 0 & 0 \\ 0 & 2 & 1 & 1\end{bmatrix}\]
+\subsubsection*{10. F4 ← F4 − (2)F2}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & 0 & -3/8 & 0 \\ 0 & 1 & -3/8 & 0 \\ 0 & 0 & 0 & 0 \\ 0 & 0 & 7/4 & 1\end{bmatrix}\]
+\subsubsection*{11. Intercambiar F4 y F3}
+Cambiar el orden de las ecuaciones conserva el conjunto de soluciones.\par
+\[\begin{bmatrix}1 & 0 & -3/8 & 0 \\ 0 & 1 & -3/8 & 0 \\ 0 & 0 & 7/4 & 1 \\ 0 & 0 & 0 & 0\end{bmatrix}\]
+\subsubsection*{12. F3 ← F3 / (7/4)}
+Se divide cada entrada de la fila por el pivote para convertirlo en 1.\par
+\[\begin{bmatrix}1 & 0 & -3/8 & 0 \\ 0 & 1 & -3/8 & 0 \\ 0 & 0 & 1 & 4/7 \\ 0 & 0 & 0 & 0\end{bmatrix}\]
+\subsubsection*{13. F1 ← F1 − (-3/8)F3}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & 0 & 0 & 3/14 \\ 0 & 1 & -3/8 & 0 \\ 0 & 0 & 1 & 4/7 \\ 0 & 0 & 0 & 0\end{bmatrix}\]
+\subsubsection*{14. F2 ← F2 − (-3/8)F3}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & 0 & 0 & 3/14 \\ 0 & 1 & 0 & 3/14 \\ 0 & 0 & 1 & 4/7 \\ 0 & 0 & 0 & 0\end{bmatrix}\]
+\subsubsection*{15. Familia e interpretación}
+p=t·[3, 3, 8], t>0. Una normalización posible es [3/14, 3/14, 4/7].\par
+\subsubsection*{16. Verificar}
+A·p−p = [0, 0, 0]. Las componentes son no negativas y la suma normalizada es 1.\par
+\textbf{Respuesta:} p=t·[3, 3, 8], t>0. Una normalización posible es [3/14, 3/14, 4/7].\par
+\clearpage\subsection{3 · Precios relativos}
+\textbf{Enunciado.} Determine p≥0, no nulo, que satisfaga (I−A)p=0 para la matriz dada.\par
+\subsubsection*{1. Ecuación de equilibrio}
+Ap=p equivale a (I−A)p=0. Se agrega p₁+p₂+p₃=1 sólo para escoger una escala.\par
+\[\begin{bmatrix}1/2 & 1 & 2/3 \\ 0 & 0 & 0 \\ 1/2 & 0 & 1/3\end{bmatrix}\]
+\subsubsection*{2. Resolver el sistema}
+Se escribe la matriz aumentada. Cada operación modifica toda la fila, incluido el término independiente.\par
+\[\begin{bmatrix}1/2 & -1 & -2/3 & 0 \\ 0 & 1 & 0 & 0 \\ -1/2 & 0 & 2/3 & 0 \\ 1 & 1 & 1 & 1\end{bmatrix}\]
+\subsubsection*{3. F1 ← F1 / (1/2)}
+Se divide cada entrada de la fila por el pivote para convertirlo en 1.\par
+\[\begin{bmatrix}1 & -2 & -4/3 & 0 \\ 0 & 1 & 0 & 0 \\ -1/2 & 0 & 2/3 & 0 \\ 1 & 1 & 1 & 1\end{bmatrix}\]
+\subsubsection*{4. F3 ← F3 − (-1/2)F1}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & -2 & -4/3 & 0 \\ 0 & 1 & 0 & 0 \\ 0 & -1 & 0 & 0 \\ 1 & 1 & 1 & 1\end{bmatrix}\]
+\subsubsection*{5. F4 ← F4 − (1)F1}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & -2 & -4/3 & 0 \\ 0 & 1 & 0 & 0 \\ 0 & -1 & 0 & 0 \\ 0 & 3 & 7/3 & 1\end{bmatrix}\]
+\subsubsection*{6. F1 ← F1 − (-2)F2}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & 0 & -4/3 & 0 \\ 0 & 1 & 0 & 0 \\ 0 & -1 & 0 & 0 \\ 0 & 3 & 7/3 & 1\end{bmatrix}\]
+\subsubsection*{7. F3 ← F3 − (-1)F2}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & 0 & -4/3 & 0 \\ 0 & 1 & 0 & 0 \\ 0 & 0 & 0 & 0 \\ 0 & 3 & 7/3 & 1\end{bmatrix}\]
+\subsubsection*{8. F4 ← F4 − (3)F2}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & 0 & -4/3 & 0 \\ 0 & 1 & 0 & 0 \\ 0 & 0 & 0 & 0 \\ 0 & 0 & 7/3 & 1\end{bmatrix}\]
+\subsubsection*{9. Intercambiar F4 y F3}
+Cambiar el orden de las ecuaciones conserva el conjunto de soluciones.\par
+\[\begin{bmatrix}1 & 0 & -4/3 & 0 \\ 0 & 1 & 0 & 0 \\ 0 & 0 & 7/3 & 1 \\ 0 & 0 & 0 & 0\end{bmatrix}\]
+\subsubsection*{10. F3 ← F3 / (7/3)}
+Se divide cada entrada de la fila por el pivote para convertirlo en 1.\par
+\[\begin{bmatrix}1 & 0 & -4/3 & 0 \\ 0 & 1 & 0 & 0 \\ 0 & 0 & 1 & 3/7 \\ 0 & 0 & 0 & 0\end{bmatrix}\]
+\subsubsection*{11. F1 ← F1 − (-4/3)F3}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & 0 & 0 & 4/7 \\ 0 & 1 & 0 & 0 \\ 0 & 0 & 1 & 3/7 \\ 0 & 0 & 0 & 0\end{bmatrix}\]
+\subsubsection*{12. Familia e interpretación}
+p=t·[4, 0, 3], t>0. Una normalización posible es [4/7, 0, 3/7].\par
+\subsubsection*{13. Verificar}
+A·p−p = [0, 0, 0]. Las componentes son no negativas y la suma normalizada es 1.\par
+\textbf{Respuesta:} p=t·[4, 0, 3], t>0. Una normalización posible es [4/7, 0, 3/7].\par
+\clearpage\subsection{4 · Precios relativos}
+\textbf{Enunciado.} Determine p≥0, no nulo, que satisfaga (I−A)p=0 para la matriz dada.\par
+\subsubsection*{1. Ecuación de equilibrio}
+Ap=p equivale a (I−A)p=0. Se agrega p₁+p₂+p₃=1 sólo para escoger una escala.\par
+\[\begin{bmatrix}0 & 1/3 & 1 \\ 1/6 & 1/6 & 0 \\ 5/6 & 1/2 & 0\end{bmatrix}\]
+\subsubsection*{2. Resolver el sistema}
+Se escribe la matriz aumentada. Cada operación modifica toda la fila, incluido el término independiente.\par
+\[\begin{bmatrix}1 & -1/3 & -1 & 0 \\ -1/6 & 5/6 & 0 & 0 \\ -5/6 & -1/2 & 1 & 0 \\ 1 & 1 & 1 & 1\end{bmatrix}\]
+\subsubsection*{3. F2 ← F2 − (-1/6)F1}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & -1/3 & -1 & 0 \\ 0 & 7/9 & -1/6 & 0 \\ -5/6 & -1/2 & 1 & 0 \\ 1 & 1 & 1 & 1\end{bmatrix}\]
+\subsubsection*{4. F3 ← F3 − (-5/6)F1}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & -1/3 & -1 & 0 \\ 0 & 7/9 & -1/6 & 0 \\ 0 & -7/9 & 1/6 & 0 \\ 1 & 1 & 1 & 1\end{bmatrix}\]
+\subsubsection*{5. F4 ← F4 − (1)F1}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & -1/3 & -1 & 0 \\ 0 & 7/9 & -1/6 & 0 \\ 0 & -7/9 & 1/6 & 0 \\ 0 & 4/3 & 2 & 1\end{bmatrix}\]
+\subsubsection*{6. F2 ← F2 / (7/9)}
+Se divide cada entrada de la fila por el pivote para convertirlo en 1.\par
+\[\begin{bmatrix}1 & -1/3 & -1 & 0 \\ 0 & 1 & -3/14 & 0 \\ 0 & -7/9 & 1/6 & 0 \\ 0 & 4/3 & 2 & 1\end{bmatrix}\]
+\subsubsection*{7. F1 ← F1 − (-1/3)F2}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & 0 & -15/14 & 0 \\ 0 & 1 & -3/14 & 0 \\ 0 & -7/9 & 1/6 & 0 \\ 0 & 4/3 & 2 & 1\end{bmatrix}\]
+\subsubsection*{8. F3 ← F3 − (-7/9)F2}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & 0 & -15/14 & 0 \\ 0 & 1 & -3/14 & 0 \\ 0 & 0 & 0 & 0 \\ 0 & 4/3 & 2 & 1\end{bmatrix}\]
+\subsubsection*{9. F4 ← F4 − (4/3)F2}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & 0 & -15/14 & 0 \\ 0 & 1 & -3/14 & 0 \\ 0 & 0 & 0 & 0 \\ 0 & 0 & 16/7 & 1\end{bmatrix}\]
+\subsubsection*{10. Intercambiar F4 y F3}
+Cambiar el orden de las ecuaciones conserva el conjunto de soluciones.\par
+\[\begin{bmatrix}1 & 0 & -15/14 & 0 \\ 0 & 1 & -3/14 & 0 \\ 0 & 0 & 16/7 & 1 \\ 0 & 0 & 0 & 0\end{bmatrix}\]
+\subsubsection*{11. F3 ← F3 / (16/7)}
+Se divide cada entrada de la fila por el pivote para convertirlo en 1.\par
+\[\begin{bmatrix}1 & 0 & -15/14 & 0 \\ 0 & 1 & -3/14 & 0 \\ 0 & 0 & 1 & 7/16 \\ 0 & 0 & 0 & 0\end{bmatrix}\]
+\subsubsection*{12. F1 ← F1 − (-15/14)F3}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & 0 & 0 & 15/32 \\ 0 & 1 & -3/14 & 0 \\ 0 & 0 & 1 & 7/16 \\ 0 & 0 & 0 & 0\end{bmatrix}\]
+\subsubsection*{13. F2 ← F2 − (-3/14)F3}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & 0 & 0 & 15/32 \\ 0 & 1 & 0 & 3/32 \\ 0 & 0 & 1 & 7/16 \\ 0 & 0 & 0 & 0\end{bmatrix}\]
+\subsubsection*{14. Familia e interpretación}
+p=t·[15, 3, 14], t>0. Una normalización posible es [15/32, 3/32, 7/16].\par
+\subsubsection*{15. Verificar}
+A·p−p = [0, 0, 0]. Las componentes son no negativas y la suma normalizada es 1.\par
+\textbf{Respuesta:} p=t·[15, 3, 14], t>0. Una normalización posible es [15/32, 3/32, 7/16].\par
+\clearpage\subsection{5 · Precios relativos}
+\textbf{Enunciado.} El agricultor consume 2/5 del alimento, 1/3 de la habitación y 1/2 del vestido; el carpintero consume las mismas fracciones; el sastre consume 1/5 del alimento, 1/3 de la habitación y nada de vestido. Construya la matriz de intercambio y determine p≥0 no nulo con Ap=p.\par
+\subsubsection*{1. Construir A}
+Aquí las filas son consumidores (agricultor, carpintero, sastre) y las columnas, bienes consumidos (alimento, habitación, vestido).\par
+\[\begin{bmatrix}2/5 & 1/3 & 1/2 \\ 2/5 & 1/3 & 1/2 \\ 1/5 & 1/3 & 0\end{bmatrix}\]
+\subsubsection*{2. Ecuación de equilibrio}
+Ap=p equivale a (I−A)p=0. Se agrega p₁+p₂+p₃=1 sólo para escoger una escala.\par
+\[\begin{bmatrix}2/5 & 1/3 & 1/2 \\ 2/5 & 1/3 & 1/2 \\ 1/5 & 1/3 & 0\end{bmatrix}\]
+\subsubsection*{3. Resolver el sistema}
+Se escribe la matriz aumentada. Cada operación modifica toda la fila, incluido el término independiente.\par
+\[\begin{bmatrix}3/5 & -1/3 & -1/2 & 0 \\ -2/5 & 2/3 & -1/2 & 0 \\ -1/5 & -1/3 & 1 & 0 \\ 1 & 1 & 1 & 1\end{bmatrix}\]
+\subsubsection*{4. F1 ← F1 / (3/5)}
+Se divide cada entrada de la fila por el pivote para convertirlo en 1.\par
+\[\begin{bmatrix}1 & -5/9 & -5/6 & 0 \\ -2/5 & 2/3 & -1/2 & 0 \\ -1/5 & -1/3 & 1 & 0 \\ 1 & 1 & 1 & 1\end{bmatrix}\]
+\subsubsection*{5. F2 ← F2 − (-2/5)F1}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & -5/9 & -5/6 & 0 \\ 0 & 4/9 & -5/6 & 0 \\ -1/5 & -1/3 & 1 & 0 \\ 1 & 1 & 1 & 1\end{bmatrix}\]
+\subsubsection*{6. F3 ← F3 − (-1/5)F1}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & -5/9 & -5/6 & 0 \\ 0 & 4/9 & -5/6 & 0 \\ 0 & -4/9 & 5/6 & 0 \\ 1 & 1 & 1 & 1\end{bmatrix}\]
+\subsubsection*{7. F4 ← F4 − (1)F1}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & -5/9 & -5/6 & 0 \\ 0 & 4/9 & -5/6 & 0 \\ 0 & -4/9 & 5/6 & 0 \\ 0 & 14/9 & 11/6 & 1\end{bmatrix}\]
+\subsubsection*{8. F2 ← F2 / (4/9)}
+Se divide cada entrada de la fila por el pivote para convertirlo en 1.\par
+\[\begin{bmatrix}1 & -5/9 & -5/6 & 0 \\ 0 & 1 & -15/8 & 0 \\ 0 & -4/9 & 5/6 & 0 \\ 0 & 14/9 & 11/6 & 1\end{bmatrix}\]
+\subsubsection*{9. F1 ← F1 − (-5/9)F2}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & 0 & -15/8 & 0 \\ 0 & 1 & -15/8 & 0 \\ 0 & -4/9 & 5/6 & 0 \\ 0 & 14/9 & 11/6 & 1\end{bmatrix}\]
+\subsubsection*{10. F3 ← F3 − (-4/9)F2}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & 0 & -15/8 & 0 \\ 0 & 1 & -15/8 & 0 \\ 0 & 0 & 0 & 0 \\ 0 & 14/9 & 11/6 & 1\end{bmatrix}\]
+\subsubsection*{11. F4 ← F4 − (14/9)F2}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & 0 & -15/8 & 0 \\ 0 & 1 & -15/8 & 0 \\ 0 & 0 & 0 & 0 \\ 0 & 0 & 19/4 & 1\end{bmatrix}\]
+\subsubsection*{12. Intercambiar F4 y F3}
+Cambiar el orden de las ecuaciones conserva el conjunto de soluciones.\par
+\[\begin{bmatrix}1 & 0 & -15/8 & 0 \\ 0 & 1 & -15/8 & 0 \\ 0 & 0 & 19/4 & 1 \\ 0 & 0 & 0 & 0\end{bmatrix}\]
+\subsubsection*{13. F3 ← F3 / (19/4)}
+Se divide cada entrada de la fila por el pivote para convertirlo en 1.\par
+\[\begin{bmatrix}1 & 0 & -15/8 & 0 \\ 0 & 1 & -15/8 & 0 \\ 0 & 0 & 1 & 4/19 \\ 0 & 0 & 0 & 0\end{bmatrix}\]
+\subsubsection*{14. F1 ← F1 − (-15/8)F3}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & 0 & 0 & 15/38 \\ 0 & 1 & -15/8 & 0 \\ 0 & 0 & 1 & 4/19 \\ 0 & 0 & 0 & 0\end{bmatrix}\]
+\subsubsection*{15. F2 ← F2 − (-15/8)F3}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & 0 & 0 & 15/38 \\ 0 & 1 & 0 & 15/38 \\ 0 & 0 & 1 & 4/19 \\ 0 & 0 & 0 & 0\end{bmatrix}\]
+\subsubsection*{16. Familia e interpretación}
+p=t·[15, 15, 8], t>0. Una normalización posible es [15/38, 15/38, 4/19].\par
+\subsubsection*{17. Verificar}
+A·p−p = [0, 0, 0]. Las componentes son no negativas y la suma normalizada es 1.\par
+\textbf{Respuesta:} p=t·[15, 15, 8], t>0. Una normalización posible es [15/38, 15/38, 4/19].\par
+\clearpage\subsection{6 · Ingresos de tres países}
+\textbf{Enunciado.} El país C1 gasta 1/4 de su ingreso en productos de C1, 1/2 en C2 y 1/4 en C3. C2 gasta 2/5 en C1, 1/5 en C2 y 2/5 en C3. C3 gasta 1/2 en C1, 1/2 en C2 y 0 en C3. Determine los ingresos de equilibrio de los tres países. No se fija un ingreso total.\par
+\subsubsection*{1. Construir A de comercio}
+La columna j distribuye el ingreso del país j entre los países proveedores i. Por eso A tiene columnas de suma 1.\par
+\[\begin{bmatrix}1/4 & 2/5 & 1/2 \\ 1/2 & 1/5 & 1/2 \\ 1/4 & 2/5 & 0\end{bmatrix}\]
+\subsubsection*{2. Escala de los ingresos}
+Sin fijar el ingreso total sólo se determinan proporciones, no cantidades monetarias absolutas.\par
+\subsubsection*{3. Ecuación de equilibrio}
+Ap=p equivale a (I−A)p=0. Se agrega p₁+p₂+p₃=1 sólo para escoger una escala.\par
+\[\begin{bmatrix}1/4 & 2/5 & 1/2 \\ 1/2 & 1/5 & 1/2 \\ 1/4 & 2/5 & 0\end{bmatrix}\]
+\subsubsection*{4. Resolver el sistema}
+Se escribe la matriz aumentada. Cada operación modifica toda la fila, incluido el término independiente.\par
+\[\begin{bmatrix}3/4 & -2/5 & -1/2 & 0 \\ -1/2 & 4/5 & -1/2 & 0 \\ -1/4 & -2/5 & 1 & 0 \\ 1 & 1 & 1 & 1\end{bmatrix}\]
+\subsubsection*{5. F1 ← F1 / (3/4)}
+Se divide cada entrada de la fila por el pivote para convertirlo en 1.\par
+\[\begin{bmatrix}1 & -8/15 & -2/3 & 0 \\ -1/2 & 4/5 & -1/2 & 0 \\ -1/4 & -2/5 & 1 & 0 \\ 1 & 1 & 1 & 1\end{bmatrix}\]
+\subsubsection*{6. F2 ← F2 − (-1/2)F1}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & -8/15 & -2/3 & 0 \\ 0 & 8/15 & -5/6 & 0 \\ -1/4 & -2/5 & 1 & 0 \\ 1 & 1 & 1 & 1\end{bmatrix}\]
+\subsubsection*{7. F3 ← F3 − (-1/4)F1}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & -8/15 & -2/3 & 0 \\ 0 & 8/15 & -5/6 & 0 \\ 0 & -8/15 & 5/6 & 0 \\ 1 & 1 & 1 & 1\end{bmatrix}\]
+\subsubsection*{8. F4 ← F4 − (1)F1}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & -8/15 & -2/3 & 0 \\ 0 & 8/15 & -5/6 & 0 \\ 0 & -8/15 & 5/6 & 0 \\ 0 & 23/15 & 5/3 & 1\end{bmatrix}\]
+\subsubsection*{9. F2 ← F2 / (8/15)}
+Se divide cada entrada de la fila por el pivote para convertirlo en 1.\par
+\[\begin{bmatrix}1 & -8/15 & -2/3 & 0 \\ 0 & 1 & -25/16 & 0 \\ 0 & -8/15 & 5/6 & 0 \\ 0 & 23/15 & 5/3 & 1\end{bmatrix}\]
+\subsubsection*{10. F1 ← F1 − (-8/15)F2}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & 0 & -3/2 & 0 \\ 0 & 1 & -25/16 & 0 \\ 0 & -8/15 & 5/6 & 0 \\ 0 & 23/15 & 5/3 & 1\end{bmatrix}\]
+\subsubsection*{11. F3 ← F3 − (-8/15)F2}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & 0 & -3/2 & 0 \\ 0 & 1 & -25/16 & 0 \\ 0 & 0 & 0 & 0 \\ 0 & 23/15 & 5/3 & 1\end{bmatrix}\]
+\subsubsection*{12. F4 ← F4 − (23/15)F2}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & 0 & -3/2 & 0 \\ 0 & 1 & -25/16 & 0 \\ 0 & 0 & 0 & 0 \\ 0 & 0 & 65/16 & 1\end{bmatrix}\]
+\subsubsection*{13. Intercambiar F4 y F3}
+Cambiar el orden de las ecuaciones conserva el conjunto de soluciones.\par
+\[\begin{bmatrix}1 & 0 & -3/2 & 0 \\ 0 & 1 & -25/16 & 0 \\ 0 & 0 & 65/16 & 1 \\ 0 & 0 & 0 & 0\end{bmatrix}\]
+\subsubsection*{14. F3 ← F3 / (65/16)}
+Se divide cada entrada de la fila por el pivote para convertirlo en 1.\par
+\[\begin{bmatrix}1 & 0 & -3/2 & 0 \\ 0 & 1 & -25/16 & 0 \\ 0 & 0 & 1 & 16/65 \\ 0 & 0 & 0 & 0\end{bmatrix}\]
+\subsubsection*{15. F1 ← F1 − (-3/2)F3}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & 0 & 0 & 24/65 \\ 0 & 1 & -25/16 & 0 \\ 0 & 0 & 1 & 16/65 \\ 0 & 0 & 0 & 0\end{bmatrix}\]
+\subsubsection*{16. F2 ← F2 − (-25/16)F3}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & 0 & 0 & 24/65 \\ 0 & 1 & 0 & 5/13 \\ 0 & 0 & 1 & 16/65 \\ 0 & 0 & 0 & 0\end{bmatrix}\]
+\subsubsection*{17. Familia e interpretación}
+p=t·[24, 25, 16], t>0. Una normalización posible es [24/65, 5/13, 16/65].\par
+\subsubsection*{18. Verificar}
+A·p−p = [0, 0, 0]. Las componentes son no negativas y la suma normalizada es 1.\par
+\textbf{Respuesta:} p=t·[24, 25, 16], t>0. Una normalización posible es [24/65, 5/13, 16/65].\par
+\clearpage\subsection{7 · Productividad del modelo abierto}
+\textbf{Enunciado.} Determine si la matriz de consumo C del ejercicio 7 es productiva.\par
+\subsubsection*{1. Criterio de productividad}
+C es productiva si I−C es invertible y (I−C)⁻¹ tiene todas sus entradas no negativas.\par
+\[\begin{bmatrix}1/2 & 1/3 & 0 \\ 0 & 2/3 & 0 \\ 1 & 0 & 2\end{bmatrix}\]
+\subsubsection*{2. Restar a la identidad}
+Se calcula I−C entrada por entrada.\par
+\[\begin{bmatrix}1/2 & -1/3 & 0 \\ 0 & 1/3 & 0 \\ -1 & 0 & -1\end{bmatrix}\]
+\subsubsection*{3. Obtener la inversa mediante [I−C | I]}
+Se escribe la matriz aumentada. Cada operación modifica toda la fila, incluido el término independiente.\par
+\[\begin{bmatrix}1/2 & -1/3 & 0 & 1 & 0 & 0 \\ 0 & 1/3 & 0 & 0 & 1 & 0 \\ -1 & 0 & -1 & 0 & 0 & 1\end{bmatrix}\]
+\subsubsection*{4. F1 ← F1 / (1/2)}
+Se divide cada entrada de la fila por el pivote para convertirlo en 1.\par
+\[\begin{bmatrix}1 & -2/3 & 0 & 2 & 0 & 0 \\ 0 & 1/3 & 0 & 0 & 1 & 0 \\ -1 & 0 & -1 & 0 & 0 & 1\end{bmatrix}\]
+\subsubsection*{5. F3 ← F3 − (-1)F1}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & -2/3 & 0 & 2 & 0 & 0 \\ 0 & 1/3 & 0 & 0 & 1 & 0 \\ 0 & -2/3 & -1 & 2 & 0 & 1\end{bmatrix}\]
+\subsubsection*{6. F2 ← F2 / (1/3)}
+Se divide cada entrada de la fila por el pivote para convertirlo en 1.\par
+\[\begin{bmatrix}1 & -2/3 & 0 & 2 & 0 & 0 \\ 0 & 1 & 0 & 0 & 3 & 0 \\ 0 & -2/3 & -1 & 2 & 0 & 1\end{bmatrix}\]
+\subsubsection*{7. F1 ← F1 − (-2/3)F2}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & 0 & 0 & 2 & 2 & 0 \\ 0 & 1 & 0 & 0 & 3 & 0 \\ 0 & -2/3 & -1 & 2 & 0 & 1\end{bmatrix}\]
+\subsubsection*{8. F3 ← F3 − (-2/3)F2}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & 0 & 0 & 2 & 2 & 0 \\ 0 & 1 & 0 & 0 & 3 & 0 \\ 0 & 0 & -1 & 2 & 2 & 1\end{bmatrix}\]
+\subsubsection*{9. F3 ← F3 / (-1)}
+Se divide cada entrada de la fila por el pivote para convertirlo en 1.\par
+\[\begin{bmatrix}1 & 0 & 0 & 2 & 2 & 0 \\ 0 & 1 & 0 & 0 & 3 & 0 \\ 0 & 0 & 1 & -2 & -2 & -1\end{bmatrix}\]
+\subsubsection*{10. Inspeccionar la inversa}
+La inversa contiene entradas negativas, por lo que no satisface el criterio.\par
+\[\begin{bmatrix}2 & 2 & 0 \\ 0 & 3 & 0 \\ -2 & -2 & -1\end{bmatrix}\]
+\subsubsection*{11. Conclusión}
+No es productiva.\par
+\textbf{Respuesta:} No es productiva.\par
+\clearpage\subsection{8 · Productividad del modelo abierto}
+\textbf{Enunciado.} Determine si la matriz de consumo C del ejercicio 8 es productiva.\par
+\subsubsection*{1. Criterio de productividad}
+C es productiva si I−C es invertible y (I−C)⁻¹ tiene todas sus entradas no negativas.\par
+\[\begin{bmatrix}0 & 2/3 & 0 \\ 1/2 & 0 & 0 \\ 0 & 1/4 & 0\end{bmatrix}\]
+\subsubsection*{2. Restar a la identidad}
+Se calcula I−C entrada por entrada.\par
+\[\begin{bmatrix}1 & -2/3 & 0 \\ -1/2 & 1 & 0 \\ 0 & -1/4 & 1\end{bmatrix}\]
+\subsubsection*{3. Obtener la inversa mediante [I−C | I]}
+Se escribe la matriz aumentada. Cada operación modifica toda la fila, incluido el término independiente.\par
+\[\begin{bmatrix}1 & -2/3 & 0 & 1 & 0 & 0 \\ -1/2 & 1 & 0 & 0 & 1 & 0 \\ 0 & -1/4 & 1 & 0 & 0 & 1\end{bmatrix}\]
+\subsubsection*{4. F2 ← F2 − (-1/2)F1}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & -2/3 & 0 & 1 & 0 & 0 \\ 0 & 2/3 & 0 & 1/2 & 1 & 0 \\ 0 & -1/4 & 1 & 0 & 0 & 1\end{bmatrix}\]
+\subsubsection*{5. F2 ← F2 / (2/3)}
+Se divide cada entrada de la fila por el pivote para convertirlo en 1.\par
+\[\begin{bmatrix}1 & -2/3 & 0 & 1 & 0 & 0 \\ 0 & 1 & 0 & 3/4 & 3/2 & 0 \\ 0 & -1/4 & 1 & 0 & 0 & 1\end{bmatrix}\]
+\subsubsection*{6. F1 ← F1 − (-2/3)F2}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & 0 & 0 & 3/2 & 1 & 0 \\ 0 & 1 & 0 & 3/4 & 3/2 & 0 \\ 0 & -1/4 & 1 & 0 & 0 & 1\end{bmatrix}\]
+\subsubsection*{7. F3 ← F3 − (-1/4)F2}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & 0 & 0 & 3/2 & 1 & 0 \\ 0 & 1 & 0 & 3/4 & 3/2 & 0 \\ 0 & 0 & 1 & 3/16 & 3/8 & 1\end{bmatrix}\]
+\subsubsection*{8. Inspeccionar la inversa}
+Todas las entradas son no negativas.\par
+\[\begin{bmatrix}3/2 & 1 & 0 \\ 3/4 & 3/2 & 0 \\ 3/16 & 3/8 & 1\end{bmatrix}\]
+\subsubsection*{9. Conclusión}
+Sí es productiva.\par
+\textbf{Respuesta:} Sí es productiva.\par
+\clearpage\subsection{9 · Productividad del modelo abierto}
+\textbf{Enunciado.} Determine si la matriz de consumo C del ejercicio 9 es productiva.\par
+\subsubsection*{1. Criterio de productividad}
+C es productiva si I−C es invertible y (I−C)⁻¹ tiene todas sus entradas no negativas.\par
+\[\begin{bmatrix}0 & 1/3 & 1/2 \\ 1/2 & 0 & 1/4 \\ 1/4 & 1/3 & 0\end{bmatrix}\]
+\subsubsection*{2. Restar a la identidad}
+Se calcula I−C entrada por entrada.\par
+\[\begin{bmatrix}1 & -1/3 & -1/2 \\ -1/2 & 1 & -1/4 \\ -1/4 & -1/3 & 1\end{bmatrix}\]
+\subsubsection*{3. Obtener la inversa mediante [I−C | I]}
+Se escribe la matriz aumentada. Cada operación modifica toda la fila, incluido el término independiente.\par
+\[\begin{bmatrix}1 & -1/3 & -1/2 & 1 & 0 & 0 \\ -1/2 & 1 & -1/4 & 0 & 1 & 0 \\ -1/4 & -1/3 & 1 & 0 & 0 & 1\end{bmatrix}\]
+\subsubsection*{4. F2 ← F2 − (-1/2)F1}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & -1/3 & -1/2 & 1 & 0 & 0 \\ 0 & 5/6 & -1/2 & 1/2 & 1 & 0 \\ -1/4 & -1/3 & 1 & 0 & 0 & 1\end{bmatrix}\]
+\subsubsection*{5. F3 ← F3 − (-1/4)F1}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & -1/3 & -1/2 & 1 & 0 & 0 \\ 0 & 5/6 & -1/2 & 1/2 & 1 & 0 \\ 0 & -5/12 & 7/8 & 1/4 & 0 & 1\end{bmatrix}\]
+\subsubsection*{6. F2 ← F2 / (5/6)}
+Se divide cada entrada de la fila por el pivote para convertirlo en 1.\par
+\[\begin{bmatrix}1 & -1/3 & -1/2 & 1 & 0 & 0 \\ 0 & 1 & -3/5 & 3/5 & 6/5 & 0 \\ 0 & -5/12 & 7/8 & 1/4 & 0 & 1\end{bmatrix}\]
+\subsubsection*{7. F1 ← F1 − (-1/3)F2}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & 0 & -7/10 & 6/5 & 2/5 & 0 \\ 0 & 1 & -3/5 & 3/5 & 6/5 & 0 \\ 0 & -5/12 & 7/8 & 1/4 & 0 & 1\end{bmatrix}\]
+\subsubsection*{8. F3 ← F3 − (-5/12)F2}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & 0 & -7/10 & 6/5 & 2/5 & 0 \\ 0 & 1 & -3/5 & 3/5 & 6/5 & 0 \\ 0 & 0 & 5/8 & 1/2 & 1/2 & 1\end{bmatrix}\]
+\subsubsection*{9. F3 ← F3 / (5/8)}
+Se divide cada entrada de la fila por el pivote para convertirlo en 1.\par
+\[\begin{bmatrix}1 & 0 & -7/10 & 6/5 & 2/5 & 0 \\ 0 & 1 & -3/5 & 3/5 & 6/5 & 0 \\ 0 & 0 & 1 & 4/5 & 4/5 & 8/5\end{bmatrix}\]
+\subsubsection*{10. F1 ← F1 − (-7/10)F3}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & 0 & 0 & 44/25 & 24/25 & 28/25 \\ 0 & 1 & -3/5 & 3/5 & 6/5 & 0 \\ 0 & 0 & 1 & 4/5 & 4/5 & 8/5\end{bmatrix}\]
+\subsubsection*{11. F2 ← F2 − (-3/5)F3}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & 0 & 0 & 44/25 & 24/25 & 28/25 \\ 0 & 1 & 0 & 27/25 & 42/25 & 24/25 \\ 0 & 0 & 1 & 4/5 & 4/5 & 8/5\end{bmatrix}\]
+\subsubsection*{12. Inspeccionar la inversa}
+Todas las entradas son no negativas.\par
+\[\begin{bmatrix}44/25 & 24/25 & 28/25 \\ 27/25 & 42/25 & 24/25 \\ 4/5 & 4/5 & 8/5\end{bmatrix}\]
+\subsubsection*{13. Conclusión}
+Sí es productiva.\par
+\textbf{Respuesta:} Sí es productiva.\par
+\clearpage\subsection{10 · Productividad del modelo abierto}
+\textbf{Enunciado.} Determine si la matriz de consumo C del ejercicio 10 es productiva.\par
+\subsubsection*{1. Criterio de productividad}
+C es productiva si I−C es invertible y (I−C)⁻¹ tiene todas sus entradas no negativas.\par
+\[\begin{bmatrix}0 & 1/3 & 1/3 \\ 1/4 & 0 & 1/6 \\ 1/3 & 2/3 & 0\end{bmatrix}\]
+\subsubsection*{2. Restar a la identidad}
+Se calcula I−C entrada por entrada.\par
+\[\begin{bmatrix}1 & -1/3 & -1/3 \\ -1/4 & 1 & -1/6 \\ -1/3 & -2/3 & 1\end{bmatrix}\]
+\subsubsection*{3. Obtener la inversa mediante [I−C | I]}
+Se escribe la matriz aumentada. Cada operación modifica toda la fila, incluido el término independiente.\par
+\[\begin{bmatrix}1 & -1/3 & -1/3 & 1 & 0 & 0 \\ -1/4 & 1 & -1/6 & 0 & 1 & 0 \\ -1/3 & -2/3 & 1 & 0 & 0 & 1\end{bmatrix}\]
+\subsubsection*{4. F2 ← F2 − (-1/4)F1}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & -1/3 & -1/3 & 1 & 0 & 0 \\ 0 & 11/12 & -1/4 & 1/4 & 1 & 0 \\ -1/3 & -2/3 & 1 & 0 & 0 & 1\end{bmatrix}\]
+\subsubsection*{5. F3 ← F3 − (-1/3)F1}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & -1/3 & -1/3 & 1 & 0 & 0 \\ 0 & 11/12 & -1/4 & 1/4 & 1 & 0 \\ 0 & -7/9 & 8/9 & 1/3 & 0 & 1\end{bmatrix}\]
+\subsubsection*{6. F2 ← F2 / (11/12)}
+Se divide cada entrada de la fila por el pivote para convertirlo en 1.\par
+\[\begin{bmatrix}1 & -1/3 & -1/3 & 1 & 0 & 0 \\ 0 & 1 & -3/11 & 3/11 & 12/11 & 0 \\ 0 & -7/9 & 8/9 & 1/3 & 0 & 1\end{bmatrix}\]
+\subsubsection*{7. F1 ← F1 − (-1/3)F2}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & 0 & -14/33 & 12/11 & 4/11 & 0 \\ 0 & 1 & -3/11 & 3/11 & 12/11 & 0 \\ 0 & -7/9 & 8/9 & 1/3 & 0 & 1\end{bmatrix}\]
+\subsubsection*{8. F3 ← F3 − (-7/9)F2}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & 0 & -14/33 & 12/11 & 4/11 & 0 \\ 0 & 1 & -3/11 & 3/11 & 12/11 & 0 \\ 0 & 0 & 67/99 & 6/11 & 28/33 & 1\end{bmatrix}\]
+\subsubsection*{9. F3 ← F3 / (67/99)}
+Se divide cada entrada de la fila por el pivote para convertirlo en 1.\par
+\[\begin{bmatrix}1 & 0 & -14/33 & 12/11 & 4/11 & 0 \\ 0 & 1 & -3/11 & 3/11 & 12/11 & 0 \\ 0 & 0 & 1 & 54/67 & 84/67 & 99/67\end{bmatrix}\]
+\subsubsection*{10. F1 ← F1 − (-14/33)F3}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & 0 & 0 & 96/67 & 60/67 & 42/67 \\ 0 & 1 & -3/11 & 3/11 & 12/11 & 0 \\ 0 & 0 & 1 & 54/67 & 84/67 & 99/67\end{bmatrix}\]
+\subsubsection*{11. F2 ← F2 − (-3/11)F3}
+Se resta el múltiplo indicado a cada entrada de la fila. Así se elimina la entrada de esta columna.\par
+\[\begin{bmatrix}1 & 0 & 0 & 96/67 & 60/67 & 42/67 \\ 0 & 1 & 0 & 33/67 & 96/67 & 27/67 \\ 0 & 0 & 1 & 54/67 & 84/67 & 99/67\end{bmatrix}\]
+\subsubsection*{12. Inspeccionar la inversa}
+Todas las entradas son no negativas.\par
+\[\begin{bmatrix}96/67 & 60/67 & 42/67 \\ 33/67 & 96/67 & 27/67 \\ 54/67 & 84/67 & 99/67\end{bmatrix}\]
+\subsubsection*{13. Conclusión}
+Sí es productiva.\par
+\textbf{Respuesta:} Sí es productiva.\par
+\clearpage\subsection{T.1 · Si Ap≤p, entonces Ap=p}
+\textbf{Enunciado.} En un modelo de intercambio, demuestre que Ap≤p implica Ap=p.\par
+\subsubsection*{1. Hipótesis}
+A tiene entradas no negativas y cada columna suma 1. La desigualdad es componente a componente.\par
+\subsubsection*{2. Conservar la suma}
+Sea 1ᵀ=(1,…,1). La suma por columnas da 1ᵀA=1ᵀ. Por tanto 1ᵀAp=1ᵀp.\par
+\subsubsection*{3. Examinar las diferencias}
+Defina d=p−Ap≥0. Entonces suma(d)=1ᵀp−1ᵀAp=0.\par
+\subsubsection*{4. Conclusión formal}
+Una suma finita de números no negativos sólo puede ser cero si cada uno es cero. Por ello d=0 y Ap=p.\par
+\textbf{Respuesta:} Ap≤p y columnas de suma 1 implican Ap=p.\par
+\clearpage\section{Sección 2.7}
+\subsection*{Promedio y detalle}
+Para una pareja (a,b), el promedio es (a+b)/2 y el detalle es (a−b)/2. Los datos se recuperan como promedio+detalle y promedio−detalle.\par
+\subsection*{Etapas Haar del libro}
+En cada nivel se transforman sólo los promedios y se conservan los detalles anteriores. Esta versión usa 1/2 y no la normalización ortonormal 1/√2.\par
+\subsection*{Umbral de compresión}
+Se conserva el promedio final y se anulan únicamente los detalles con |d|<ε. Un detalle exactamente igual al umbral en valor absoluto se conserva.\par
+\subsection*{Reconstrucción}
+Se aplican las inversas en orden inverso al de transformación. Con ε=0 se recuperan exactamente los datos; con compresión se obtiene una aproximación. Para seis datos se puede rellenar con dos ceros y recortar después.\par
+\clearpage\subsection{1 · Transformación promedio–detalle}
+\textbf{Enunciado.} Dado v=[87, 81, 62, 64]ᵀ, calcule A2·A1·v y muestre cada etapa. Determine el promedio final y los detalles.\par
+\subsubsection*{1. Datos originales}
+La transformación usa promedios (a+b)/2 y detalles (a−b)/2; no usa factores 1/√2.\par
+\[\begin{bmatrix}87 \\ 81 \\ 62 \\ 64\end{bmatrix}\]
+\subsubsection*{2. Etapa A1}
+Se transforma la parte de promedios y se conservan los detalles ya calculados.\par
+\[\begin{bmatrix}1/2 & 1/2 & 0 & 0 \\ 0 & 0 & 1/2 & 1/2 \\ 1/2 & -1/2 & 0 & 0 \\ 0 & 0 & 1/2 & -1/2\end{bmatrix}\]
+\subsubsection*{3. A1: coordenada 1}
+(1/2)(87) + (1/2)(81) = 84.\par
+\subsubsection*{4. A1: coordenada 2}
+(1/2)(62) + (1/2)(64) = 63.\par
+\subsubsection*{5. A1: coordenada 3}
+(1/2)(87) + (-1/2)(81) = 3.\par
+\subsubsection*{6. A1: coordenada 4}
+(1/2)(62) + (-1/2)(64) = -1.\par
+\subsubsection*{7. Vector tras A1}
+La primera entrada final es el promedio y las restantes son detalles.\par
+\[\begin{bmatrix}84 \\ 63 \\ 3 \\ -1\end{bmatrix}\]
+\subsubsection*{8. Etapa A2}
+Se transforma la parte de promedios y se conservan los detalles ya calculados.\par
+\[\begin{bmatrix}1/2 & 1/2 & 0 & 0 \\ 1/2 & -1/2 & 0 & 0 \\ 0 & 0 & 1 & 0 \\ 0 & 0 & 0 & 1\end{bmatrix}\]
+\subsubsection*{9. A2: coordenada 1}
+(1/2)(84) + (1/2)(63) = 147/2.\par
+\subsubsection*{10. A2: coordenada 2}
+(1/2)(84) + (-1/2)(63) = 21/2.\par
+\subsubsection*{11. A2: coordenada 3}
+(1)(3) = 3.\par
+\subsubsection*{12. A2: coordenada 4}
+(1)(-1) = -1.\par
+\subsubsection*{13. Vector tras A2}
+La primera entrada final es el promedio y las restantes son detalles.\par
+\[\begin{bmatrix}147/2 \\ 21/2 \\ 3 \\ -1\end{bmatrix}\]
+\textbf{Respuesta:} Promedio final=147/2; detalles=[21/2, 3, -1].\par
+\clearpage\subsection{2 · Compresión y reconstrucción}
+\textbf{Enunciado.} Dado v=[27, 19, 5, 8]ᵀ, calcule A2·A1·v y muestre cada etapa. Use ε=3 para obtener los datos comprimidos y reconstruir la wavelet.\par
+\subsubsection*{1. Datos originales}
+La transformación usa promedios (a+b)/2 y detalles (a−b)/2; no usa factores 1/√2.\par
+\[\begin{bmatrix}27 \\ 19 \\ 5 \\ 8\end{bmatrix}\]
+\subsubsection*{2. Etapa A1}
+Se transforma la parte de promedios y se conservan los detalles ya calculados.\par
+\[\begin{bmatrix}1/2 & 1/2 & 0 & 0 \\ 0 & 0 & 1/2 & 1/2 \\ 1/2 & -1/2 & 0 & 0 \\ 0 & 0 & 1/2 & -1/2\end{bmatrix}\]
+\subsubsection*{3. A1: coordenada 1}
+(1/2)(27) + (1/2)(19) = 23.\par
+\subsubsection*{4. A1: coordenada 2}
+(1/2)(5) + (1/2)(8) = 13/2.\par
+\subsubsection*{5. A1: coordenada 3}
+(1/2)(27) + (-1/2)(19) = 4.\par
+\subsubsection*{6. A1: coordenada 4}
+(1/2)(5) + (-1/2)(8) = -3/2.\par
+\subsubsection*{7. Vector tras A1}
+La primera entrada final es el promedio y las restantes son detalles.\par
+\[\begin{bmatrix}23 \\ 13/2 \\ 4 \\ -3/2\end{bmatrix}\]
+\subsubsection*{8. Etapa A2}
+Se transforma la parte de promedios y se conservan los detalles ya calculados.\par
+\[\begin{bmatrix}1/2 & 1/2 & 0 & 0 \\ 1/2 & -1/2 & 0 & 0 \\ 0 & 0 & 1 & 0 \\ 0 & 0 & 0 & 1\end{bmatrix}\]
+\subsubsection*{9. A2: coordenada 1}
+(1/2)(23) + (1/2)(13/2) = 59/4.\par
+\subsubsection*{10. A2: coordenada 2}
+(1/2)(23) + (-1/2)(13/2) = 33/4.\par
+\subsubsection*{11. A2: coordenada 3}
+(1)(4) = 4.\par
+\subsubsection*{12. A2: coordenada 4}
+(1)(-3/2) = -3/2.\par
+\subsubsection*{13. Vector tras A2}
+La primera entrada final es el promedio y las restantes son detalles.\par
+\[\begin{bmatrix}59/4 \\ 33/4 \\ 4 \\ -3/2\end{bmatrix}\]
+\subsubsection*{14. Aplicar umbral ε=3}
+Se conserva siempre el promedio. Sólo se anula un detalle si |d|<ε; la igualdad |d|=ε se conserva.\par
+\[\begin{bmatrix}59/4 \\ 33/4 \\ 4 \\ 0\end{bmatrix}\]
+\subsubsection*{15. Reconstruir la wavelet}
+Se invierte el orden: ṽ=A1⁻¹A2⁻¹…u\_comprimido.\par
+\[\begin{bmatrix}27 \\ 19 \\ 13/2 \\ 13/2\end{bmatrix}\]
+\subsubsection*{16. Error de reconstrucción}
+ṽ−v=[0, 0, 3/2, -3/2]. Error máximo absoluto=3/2.\par
+\textbf{Respuesta:} Promedio final=59/4; detalles=[33/4, 4, -3/2]. Coeficientes comprimidos=[59/4, 33/4, 4, 0]; wavelet reconstruida=[27, 19, 13/2, 13/2].\par
+\clearpage\subsection{3 · Transformación promedio–detalle}
+\textbf{Enunciado.} Dado v=[87, 81, 62, 64, 76, 78, 68, 54]ᵀ, calcule A3·A2·A1·v y muestre cada etapa. Determine el promedio final y los detalles.\par
+\subsubsection*{1. Datos originales}
+La transformación usa promedios (a+b)/2 y detalles (a−b)/2; no usa factores 1/√2.\par
+\[\begin{bmatrix}87 \\ 81 \\ 62 \\ 64 \\ 76 \\ 78 \\ 68 \\ 54\end{bmatrix}\]
+\subsubsection*{2. Etapa A1}
+Se transforma la parte de promedios y se conservan los detalles ya calculados.\par
+\[\begin{bmatrix}1/2 & 1/2 & 0 & 0 & 0 & 0 & 0 & 0 \\ 0 & 0 & 1/2 & 1/2 & 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 & 1/2 & 1/2 & 0 & 0 \\ 0 & 0 & 0 & 0 & 0 & 0 & 1/2 & 1/2 \\ 1/2 & -1/2 & 0 & 0 & 0 & 0 & 0 & 0 \\ 0 & 0 & 1/2 & -1/2 & 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 & 1/2 & -1/2 & 0 & 0 \\ 0 & 0 & 0 & 0 & 0 & 0 & 1/2 & -1/2\end{bmatrix}\]
+\subsubsection*{3. A1: coordenada 1}
+(1/2)(87) + (1/2)(81) = 84.\par
+\subsubsection*{4. A1: coordenada 2}
+(1/2)(62) + (1/2)(64) = 63.\par
+\subsubsection*{5. A1: coordenada 3}
+(1/2)(76) + (1/2)(78) = 77.\par
+\subsubsection*{6. A1: coordenada 4}
+(1/2)(68) + (1/2)(54) = 61.\par
+\subsubsection*{7. A1: coordenada 5}
+(1/2)(87) + (-1/2)(81) = 3.\par
+\subsubsection*{8. A1: coordenada 6}
+(1/2)(62) + (-1/2)(64) = -1.\par
+\subsubsection*{9. A1: coordenada 7}
+(1/2)(76) + (-1/2)(78) = -1.\par
+\subsubsection*{10. A1: coordenada 8}
+(1/2)(68) + (-1/2)(54) = 7.\par
+\subsubsection*{11. Vector tras A1}
+La primera entrada final es el promedio y las restantes son detalles.\par
+\[\begin{bmatrix}84 \\ 63 \\ 77 \\ 61 \\ 3 \\ -1 \\ -1 \\ 7\end{bmatrix}\]
+\subsubsection*{12. Etapa A2}
+Se transforma la parte de promedios y se conservan los detalles ya calculados.\par
+\[\begin{bmatrix}1/2 & 1/2 & 0 & 0 & 0 & 0 & 0 & 0 \\ 0 & 0 & 1/2 & 1/2 & 0 & 0 & 0 & 0 \\ 1/2 & -1/2 & 0 & 0 & 0 & 0 & 0 & 0 \\ 0 & 0 & 1/2 & -1/2 & 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 & 1 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 & 0 & 1 & 0 & 0 \\ 0 & 0 & 0 & 0 & 0 & 0 & 1 & 0 \\ 0 & 0 & 0 & 0 & 0 & 0 & 0 & 1\end{bmatrix}\]
+\subsubsection*{13. A2: coordenada 1}
+(1/2)(84) + (1/2)(63) = 147/2.\par
+\subsubsection*{14. A2: coordenada 2}
+(1/2)(77) + (1/2)(61) = 69.\par
+\subsubsection*{15. A2: coordenada 3}
+(1/2)(84) + (-1/2)(63) = 21/2.\par
+\subsubsection*{16. A2: coordenada 4}
+(1/2)(77) + (-1/2)(61) = 8.\par
+\subsubsection*{17. A2: coordenada 5}
+(1)(3) = 3.\par
+\subsubsection*{18. A2: coordenada 6}
+(1)(-1) = -1.\par
+\subsubsection*{19. A2: coordenada 7}
+(1)(-1) = -1.\par
+\subsubsection*{20. A2: coordenada 8}
+(1)(7) = 7.\par
+\subsubsection*{21. Vector tras A2}
+La primera entrada final es el promedio y las restantes son detalles.\par
+\[\begin{bmatrix}147/2 \\ 69 \\ 21/2 \\ 8 \\ 3 \\ -1 \\ -1 \\ 7\end{bmatrix}\]
+\subsubsection*{22. Etapa A3}
+Se transforma la parte de promedios y se conservan los detalles ya calculados.\par
+\[\begin{bmatrix}1/2 & 1/2 & 0 & 0 & 0 & 0 & 0 & 0 \\ 1/2 & -1/2 & 0 & 0 & 0 & 0 & 0 & 0 \\ 0 & 0 & 1 & 0 & 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & 1 & 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 & 1 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 & 0 & 1 & 0 & 0 \\ 0 & 0 & 0 & 0 & 0 & 0 & 1 & 0 \\ 0 & 0 & 0 & 0 & 0 & 0 & 0 & 1\end{bmatrix}\]
+\subsubsection*{23. A3: coordenada 1}
+(1/2)(147/2) + (1/2)(69) = 285/4.\par
+\subsubsection*{24. A3: coordenada 2}
+(1/2)(147/2) + (-1/2)(69) = 9/4.\par
+\subsubsection*{25. A3: coordenada 3}
+(1)(21/2) = 21/2.\par
+\subsubsection*{26. A3: coordenada 4}
+(1)(8) = 8.\par
+\subsubsection*{27. A3: coordenada 5}
+(1)(3) = 3.\par
+\subsubsection*{28. A3: coordenada 6}
+(1)(-1) = -1.\par
+\subsubsection*{29. A3: coordenada 7}
+(1)(-1) = -1.\par
+\subsubsection*{30. A3: coordenada 8}
+(1)(7) = 7.\par
+\subsubsection*{31. Vector tras A3}
+La primera entrada final es el promedio y las restantes son detalles.\par
+\[\begin{bmatrix}285/4 \\ 9/4 \\ 21/2 \\ 8 \\ 3 \\ -1 \\ -1 \\ 7\end{bmatrix}\]
+\textbf{Respuesta:} Promedio final=285/4; detalles=[9/4, 21/2, 8, 3, -1, -1, 7].\par
+\clearpage\subsection{4 · Compresión y reconstrucción}
+\textbf{Enunciado.} Dado v=[1, -6, -1, 5, 2, -4, -1, -3]ᵀ, calcule A3·A2·A1·v y muestre cada etapa. Use ε=2 para obtener los datos comprimidos y reconstruir la wavelet.\par
+\subsubsection*{1. Datos originales}
+La transformación usa promedios (a+b)/2 y detalles (a−b)/2; no usa factores 1/√2.\par
+\[\begin{bmatrix}1 \\ -6 \\ -1 \\ 5 \\ 2 \\ -4 \\ -1 \\ -3\end{bmatrix}\]
+\subsubsection*{2. Etapa A1}
+Se transforma la parte de promedios y se conservan los detalles ya calculados.\par
+\[\begin{bmatrix}1/2 & 1/2 & 0 & 0 & 0 & 0 & 0 & 0 \\ 0 & 0 & 1/2 & 1/2 & 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 & 1/2 & 1/2 & 0 & 0 \\ 0 & 0 & 0 & 0 & 0 & 0 & 1/2 & 1/2 \\ 1/2 & -1/2 & 0 & 0 & 0 & 0 & 0 & 0 \\ 0 & 0 & 1/2 & -1/2 & 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 & 1/2 & -1/2 & 0 & 0 \\ 0 & 0 & 0 & 0 & 0 & 0 & 1/2 & -1/2\end{bmatrix}\]
+\subsubsection*{3. A1: coordenada 1}
+(1/2)(1) + (1/2)(-6) = -5/2.\par
+\subsubsection*{4. A1: coordenada 2}
+(1/2)(-1) + (1/2)(5) = 2.\par
+\subsubsection*{5. A1: coordenada 3}
+(1/2)(2) + (1/2)(-4) = -1.\par
+\subsubsection*{6. A1: coordenada 4}
+(1/2)(-1) + (1/2)(-3) = -2.\par
+\subsubsection*{7. A1: coordenada 5}
+(1/2)(1) + (-1/2)(-6) = 7/2.\par
+\subsubsection*{8. A1: coordenada 6}
+(1/2)(-1) + (-1/2)(5) = -3.\par
+\subsubsection*{9. A1: coordenada 7}
+(1/2)(2) + (-1/2)(-4) = 3.\par
+\subsubsection*{10. A1: coordenada 8}
+(1/2)(-1) + (-1/2)(-3) = 1.\par
+\subsubsection*{11. Vector tras A1}
+La primera entrada final es el promedio y las restantes son detalles.\par
+\[\begin{bmatrix}-5/2 \\ 2 \\ -1 \\ -2 \\ 7/2 \\ -3 \\ 3 \\ 1\end{bmatrix}\]
+\subsubsection*{12. Etapa A2}
+Se transforma la parte de promedios y se conservan los detalles ya calculados.\par
+\[\begin{bmatrix}1/2 & 1/2 & 0 & 0 & 0 & 0 & 0 & 0 \\ 0 & 0 & 1/2 & 1/2 & 0 & 0 & 0 & 0 \\ 1/2 & -1/2 & 0 & 0 & 0 & 0 & 0 & 0 \\ 0 & 0 & 1/2 & -1/2 & 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 & 1 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 & 0 & 1 & 0 & 0 \\ 0 & 0 & 0 & 0 & 0 & 0 & 1 & 0 \\ 0 & 0 & 0 & 0 & 0 & 0 & 0 & 1\end{bmatrix}\]
+\subsubsection*{13. A2: coordenada 1}
+(1/2)(-5/2) + (1/2)(2) = -1/4.\par
+\subsubsection*{14. A2: coordenada 2}
+(1/2)(-1) + (1/2)(-2) = -3/2.\par
+\subsubsection*{15. A2: coordenada 3}
+(1/2)(-5/2) + (-1/2)(2) = -9/4.\par
+\subsubsection*{16. A2: coordenada 4}
+(1/2)(-1) + (-1/2)(-2) = 1/2.\par
+\subsubsection*{17. A2: coordenada 5}
+(1)(7/2) = 7/2.\par
+\subsubsection*{18. A2: coordenada 6}
+(1)(-3) = -3.\par
+\subsubsection*{19. A2: coordenada 7}
+(1)(3) = 3.\par
+\subsubsection*{20. A2: coordenada 8}
+(1)(1) = 1.\par
+\subsubsection*{21. Vector tras A2}
+La primera entrada final es el promedio y las restantes son detalles.\par
+\[\begin{bmatrix}-1/4 \\ -3/2 \\ -9/4 \\ 1/2 \\ 7/2 \\ -3 \\ 3 \\ 1\end{bmatrix}\]
+\subsubsection*{22. Etapa A3}
+Se transforma la parte de promedios y se conservan los detalles ya calculados.\par
+\[\begin{bmatrix}1/2 & 1/2 & 0 & 0 & 0 & 0 & 0 & 0 \\ 1/2 & -1/2 & 0 & 0 & 0 & 0 & 0 & 0 \\ 0 & 0 & 1 & 0 & 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & 1 & 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 & 1 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 & 0 & 1 & 0 & 0 \\ 0 & 0 & 0 & 0 & 0 & 0 & 1 & 0 \\ 0 & 0 & 0 & 0 & 0 & 0 & 0 & 1\end{bmatrix}\]
+\subsubsection*{23. A3: coordenada 1}
+(1/2)(-1/4) + (1/2)(-3/2) = -7/8.\par
+\subsubsection*{24. A3: coordenada 2}
+(1/2)(-1/4) + (-1/2)(-3/2) = 5/8.\par
+\subsubsection*{25. A3: coordenada 3}
+(1)(-9/4) = -9/4.\par
+\subsubsection*{26. A3: coordenada 4}
+(1)(1/2) = 1/2.\par
+\subsubsection*{27. A3: coordenada 5}
+(1)(7/2) = 7/2.\par
+\subsubsection*{28. A3: coordenada 6}
+(1)(-3) = -3.\par
+\subsubsection*{29. A3: coordenada 7}
+(1)(3) = 3.\par
+\subsubsection*{30. A3: coordenada 8}
+(1)(1) = 1.\par
+\subsubsection*{31. Vector tras A3}
+La primera entrada final es el promedio y las restantes son detalles.\par
+\[\begin{bmatrix}-7/8 \\ 5/8 \\ -9/4 \\ 1/2 \\ 7/2 \\ -3 \\ 3 \\ 1\end{bmatrix}\]
+\subsubsection*{32. Aplicar umbral ε=2}
+Se conserva siempre el promedio. Sólo se anula un detalle si |d|<ε; la igualdad |d|=ε se conserva.\par
+\[\begin{bmatrix}-7/8 \\ 0 \\ -9/4 \\ 0 \\ 7/2 \\ -3 \\ 3 \\ 0\end{bmatrix}\]
+\subsubsection*{33. Reconstruir la wavelet}
+Se invierte el orden: ṽ=A1⁻¹A2⁻¹…u\_comprimido.\par
+\[\begin{bmatrix}3/8 \\ -53/8 \\ -13/8 \\ 35/8 \\ 17/8 \\ -31/8 \\ -7/8 \\ -7/8\end{bmatrix}\]
+\subsubsection*{34. Error de reconstrucción}
+ṽ−v=[-5/8, -5/8, -5/8, -5/8, 1/8, 1/8, 1/8, 17/8]. Error máximo absoluto=17/8.\par
+\textbf{Respuesta:} Promedio final=-7/8; detalles=[5/8, -9/4, 1/2, 7/2, -3, 3, 1]. Coeficientes comprimidos=[-7/8, 0, -9/4, 0, 7/2, -3, 3, 0]; wavelet reconstruida=[3/8, -53/8, -13/8, 35/8, 17/8, -31/8, -7/8, -7/8].\par
+\clearpage\subsection{5 · Seis datos y relleno con ceros}
+\textbf{Enunciado.} Explique la dificultad al transformar seis datos con matrices del tipo A1 y A2. Proponga una manera de completar el procedimiento.\par
+\subsubsection*{1. La dificultad}
+Los promedios por parejas deben poder repetirse hasta obtener un solo promedio. 6→3 deja una cantidad impar en el segundo nivel; 6 no es una potencia de 2.\par
+\subsubsection*{2. Completar a potencia de 2}
+Se pueden agregar dos ceros al final para transformar ocho datos, usando A1 de orden 8, A2 y A3.\par
+\subsubsection*{3. Efecto sobre el promedio}
+El promedio de los ocho datos rellenados no es el promedio de los seis originales. El relleno conserva la información original, pero cambia el promedio que se representa.\par
+\subsubsection*{4. Recuperar los seis valores}
+Sin compresión, invierta las tres etapas y descarte las dos posiciones añadidas. Con compresión se obtiene una aproximación de las primeras seis posiciones.\par
+\textbf{Respuesta:} Añadir dos ceros para trabajar con 8 datos. Tras reconstruir, eliminar esas dos posiciones. El promedio se refiere a los 8 datos rellenados.\par
+\clearpage\subsection{6 · No singularidad de A1 y A2}
+\textbf{Enunciado.} Demuestre que las matrices A1 y A2 de orden 4 del enunciado son no singulares.\par
+\subsubsection*{1. Matriz A1}
+Se puede probar no singularidad por determinante o exhibiendo la inversa.\par
+\[\begin{bmatrix}1/2 & 1/2 & 0 & 0 \\ 0 & 0 & 1/2 & 1/2 \\ 1/2 & -1/2 & 0 & 0 \\ 0 & 0 & 1/2 & -1/2\end{bmatrix}\]
+\subsubsection*{2. Determinante}
+det(A1)=-1/4 ≠ 0; por tanto A1 es no singular.\par
+\subsubsection*{3. Inversa y comprobación}
+A·A⁻¹=I; cada producto se comprueba con la identidad.\par
+\[\begin{bmatrix}1 & 0 & 1 & 0 \\ 1 & 0 & -1 & 0 \\ 0 & 1 & 0 & 1 \\ 0 & 1 & 0 & -1\end{bmatrix}\]
+\subsubsection*{4. Matriz A2}
+Se puede probar no singularidad por determinante o exhibiendo la inversa.\par
+\[\begin{bmatrix}1/2 & 1/2 & 0 & 0 \\ 1/2 & -1/2 & 0 & 0 \\ 0 & 0 & 1 & 0 \\ 0 & 0 & 0 & 1\end{bmatrix}\]
+\subsubsection*{5. Determinante}
+det(A2)=-1/2 ≠ 0; por tanto A2 es no singular.\par
+\subsubsection*{6. Inversa y comprobación}
+A·A⁻¹=I; cada producto se comprueba con la identidad.\par
+\[\begin{bmatrix}1 & 1 & 0 & 0 \\ 1 & -1 & 0 & 0 \\ 0 & 0 & 1 & 0 \\ 0 & 0 & 0 & 1\end{bmatrix}\]
+\textbf{Respuesta:} det(A1)=-1/4; det(A2)=-1/2. Ambas tienen inversa.\par
+\clearpage\subsection{7 · Inversa por bloques de A3}
+\textbf{Enunciado.} Construya la inversa de A3=diag(Q,I2,I2,I2), donde Q=[[1/2,1/2],[1/2,−1/2]] y los bloques Z del enunciado son ceros.\par
+\subsubsection*{1. Invertir el bloque Q}
+Q⁻¹=[[1,1],[1,−1]], pues Q·Q⁻¹=I2.\par
+\[\begin{bmatrix}1 & 1 \\ 1 & -1\end{bmatrix}\]
+\subsubsection*{2. Usar la estructura diagonal}
+A3⁻¹=diag(Q⁻¹,I2,I2,I2). Los bloques fuera de la diagonal siguen siendo ceros.\par
+\[\begin{bmatrix}1 & 1 & 0 & 0 & 0 & 0 & 0 & 0 \\ 1 & -1 & 0 & 0 & 0 & 0 & 0 & 0 \\ 0 & 0 & 1 & 0 & 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & 1 & 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 & 1 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 & 0 & 1 & 0 & 0 \\ 0 & 0 & 0 & 0 & 0 & 0 & 1 & 0 \\ 0 & 0 & 0 & 0 & 0 & 0 & 0 & 1\end{bmatrix}\]
+\subsubsection*{3. Verificar ambos órdenes}
+A3·A3⁻¹=diag(QQ⁻¹,I2,I2,I2)=I8. El producto en orden inverso también es I8.\par
+\textbf{Respuesta:} A3⁻¹=diag([[1,1],[1,−1]],I2,I2,I2).\par
+\end{document}
